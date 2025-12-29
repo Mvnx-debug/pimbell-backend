@@ -1,0 +1,24 @@
+meta {
+  name: List Favorite List By Id
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/companies/creator-favorites/lists/{{listId}}?page=1&limit=10
+  body: none
+  auth: inherit
+}
+
+params:query {
+  page: 1
+  limit: 10
+}
+
+vars:pre-request {
+  listId: cfl_CNJsMS7t8vgcaIr1qZH3Y
+}
+
+settings {
+  encodeUrl: true
+}

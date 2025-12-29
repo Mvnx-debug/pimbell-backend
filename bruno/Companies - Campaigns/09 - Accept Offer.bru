@@ -1,0 +1,40 @@
+meta {
+  name: Accept Offer
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{baseUrl}}/companies/campaigns/offers/{{offerId}}/accept
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{companyBearer}}
+}
+
+body:json {
+  {
+    "message": "Oferta aceita! Estamos ansiosos para trabalhar juntos."
+  }
+}
+
+headers {
+  Content-Type: application/json
+}
+
+docs {
+  Aceita uma oferta de creator, criando hold no escrow para garantir pagamento.
+  
+  Path parameters:
+  - offerId: ID da oferta (definido na variável de ambiente)
+  
+  Campos opcionais:
+  - message: Mensagem para o creator sobre a decisão
+  
+  Efeitos:
+  - Cria hold no valor total da oferta no escrow da campanha
+  - Notifica o creator sobre a aceitação
+  - Muda status da oferta para "ACCEPTED"
+}

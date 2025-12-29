@@ -1,0 +1,37 @@
+meta {
+  name: Get Session
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/company/auth/get-session
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{companyBearer}}
+}
+
+headers {
+  Content-Type: application/json
+}
+
+docs {
+  Obtém informações da sessão atual da empresa.
+  
+  Headers necessários:
+  - Authorization: Bearer token ou cookie de sessão
+  
+  Retorna:
+  - Dados do usuário logado
+  - Informações da sessão
+  - activeOrganizationId (se configurado)
+  - activeOrganizationRole (se configurado)
+  
+  Configurações de sessão:
+  - Expira em 7 dias
+  - Cache de cookie por 5 minutos
+  - Atualização automática a cada 24h
+}

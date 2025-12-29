@@ -1,0 +1,45 @@
+meta {
+  name: Company - Get Agenda by ID
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{baseUrl}}/agenda/company/{{agendaId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{companyAuthToken}}
+}
+
+vars {
+  agendaId: agenda-id-here
+}
+
+tests {
+  test("Status should be 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+  
+  test("Response should have id", function() {
+    expect(res.getBody().id).to.be.a('string');
+  });
+  
+  test("Response should have required fields", function() {
+    const agenda = res.getBody();
+    expect(agenda).to.have.property('name');
+    expect(agenda).to.have.property('type');
+    expect(agenda).to.have.property('priority');
+    expect(agenda).to.have.property('date');
+    expect(agenda).to.have.property('createdAt');
+    expect(agenda).to.have.property('updatedAt');
+    expect(agenda).to.have.property('companyUserId');
+  });
+  
+  test("Agenda should belong to authenticated company", function() {
+    const agenda = res.getBody();
+    expect(agenda.companyUserId).to.be.a('string');
+  });
+}

@@ -1,0 +1,118 @@
+meta {
+  name: Update Profile
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{baseUrl}}/creators/profile
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{creatorBearer}}
+}
+
+body:json {
+  {
+    "displayName": "João Silva Atualizado",
+    "bio": "Bio atualizada - Criador de conteúdo focado em lifestyle e tecnologia",
+    "city": "Rio de Janeiro",
+    "state": "RJ"
+  }
+}
+
+tests {
+  test("Status should be 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+  
+  test("Response should have updated profile data", function() {
+    const data = res.getBody();
+    expect(data).to.have.property('id');
+    expect(data).to.have.property('userId');
+    expect(data).to.have.property('displayName');
+    expect(data).to.have.property('isVerified');
+    expect(data).to.have.property('isActive');
+    expect(data).to.have.property('createdAt');
+    expect(data).to.have.property('updatedAt');
+  });
+  
+  test("Display name should be updated", function() {
+    const data = res.getBody();
+    expect(data.displayName).to.equal('João Creator - Atualizado');
+  });
+  
+  test("Bio should be updated", function() {
+    const data = res.getBody();
+    expect(data.bio).to.include('Com mais de 5 anos de experiência');
+  });
+  
+  test("Categories should be updated", function() {
+    const data = res.getBody();
+    expect(data.categories).to.be.an('array');
+    expect(data.categories).to.include('technology');
+    expect(data.categories).to.include('lifestyle');
+    expect(data.categories).to.include('reviews');
+    expect(data.categories).to.include('gadgets');
+  });
+  
+  test("Updated timestamp should be recent", function() {
+    const data = res.getBody();
+    const updatedAt = new Date(data.updatedAt);
+    const now = new Date();
+    const diffMs = now - updatedAt;
+    expect(diffMs).to.be.lessThan(10000); // Menos de 10 segundos
+  });
+}
+
+docs {
+  Atualiza o perfil do creator autenticado.
+  
+  Headers necessários:
+  - Authorization: Bearer token do creator
+  
+  Campos atualizáveis (todos opcionais):
+  - displayName: Nome de exibição do creator
+  - bio: Biografia do creator
+  - profilePicture: URL da foto de perfil
+  - location: Localização do creator
+  - categories: Array de categorias (substitui todas as atuais)
+  
+  Validações:
+  - displayName: Mínimo 2 caracteres (se fornecido)
+  - bio: Máximo 1000 caracteres (se fornecido)
+  - profilePicture: URL válida (se fornecido)
+  - categories: Devem existir no sistema (se fornecido)
+  
+  Comportamento:
+  - Apenas campos fornecidos são atualizados
+  - Campos não fornecidos mantêm valores atuais
+  - Categories são substituídas completamente se fornecidas
+  - updatedAt é sempre atualizado
+  
+  Exemplo de resposta:
+  {
+    "id": "creator-profile-789",
+    "userId": "creator-user-456", 
+    "displayName": "João Creator - Atualizado",
+    "bio": "Criador de conteúdo especializado em tecnologia...",
+    "profilePicture": "https://images.unsplash.com/...",
+    "location": "São Paulo, SP - Brasil",
+    "isVerified": false,
+    "isActive": true,
+    "categories": ["technology", "lifestyle", "reviews", "gadgets"],
+    "createdAt": "2024-01-15T15:30:00Z",
+    "updatedAt": "2024-01-15T16:45:00Z"
+  }
+  
+  Códigos de erro:
+  - 400: Dados inválidos ou categoria inexistente
+  - 401: Token de autenticação inválido
+  - 404: Perfil não encontrado
+}

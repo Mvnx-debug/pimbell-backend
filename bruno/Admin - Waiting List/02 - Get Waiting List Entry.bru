@@ -1,0 +1,62 @@
+meta {
+  name: Get Waiting List Entry
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/admin/waiting-list/wl_123
+  body: none
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{adminBearer}}
+}
+
+docs {
+  Busca uma entrada específica da waiting list pelo ID.
+  
+  Parâmetros de path:
+  - id: ID único da entrada na waiting list
+  
+  Headers necessários:
+  - Authorization: Bearer token do admin
+  
+  Retorna:
+  - Dados completos da entrada da waiting list
+  - Todas as informações da empresa e contato
+  - Status atual e histórico de interações
+  
+  Exemplo de resposta:
+  {
+    "id": "wl_123",
+    "contactName": "João Silva",
+    "contactEmail": "joao@empresa.com",
+    "contactPhone": "11999998888",
+    "contactJobTitle": "Diretor de Marketing",
+    "corporateName": "ACME Comércio LTDA",
+    "fantasyName": "Acme Store",
+    "taxId": "11222333000181",
+    "companySize": "medium",
+    "industry": "Tecnologia",
+    "website": "https://www.acme.com",
+    "additionalInfo": "Interessados em campanhas de influenciadores",
+    "status": "pending",
+    "priority": "normal",
+    "isNotified": false,
+    "source": "website",
+    "utmSource": "google",
+    "utmMedium": "cpc",
+    "utmCampaign": "brand-awareness",
+    "createdAt": "2024-01-15T10:00:00Z",
+    "updatedAt": "2024-01-15T10:00:00Z"
+  }
+  
+  Códigos de erro:
+  - 404: Entrada não encontrada
+}

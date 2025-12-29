@@ -1,0 +1,75 @@
+meta {
+  name: List Creators
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/admin/creators
+  body: none
+  auth: bearer
+}
+
+query {
+  page: 1
+  limit: 10
+  search: Maria
+  isVerified: true
+  isActive: true
+  category: beauty
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{adminBearer}}
+}
+
+docs {
+  Lista creators cadastrados com paginação, busca e filtros para administradores.
+
+  Parâmetros de query:
+  - page: Número da página (padrão: 1)
+  - limit: Itens por página (padrão: 10)
+  - search: Busca por nome, email, displayName ou cidade
+  - isVerified: Filtro por status de verificação (true/false)
+  - isActive: Filtro por status ativo (true/false)
+  - category: Filtro por categoria (beauty, lifestyle, fitness, etc.)
+
+  Headers necessários:
+  - Authorization: Bearer token do admin
+
+  Retorna:
+  - Lista paginada de creators
+  - Informações de paginação (total, páginas, etc.)
+  - Dados resumidos incluindo categorias e total de campanhas
+
+  Exemplo de resposta:
+  {
+    "data": [
+      {
+        "id": "creator_123",
+        "userId": "user_456",
+        "displayName": "Maria Silva",
+        "email": "maria@example.com",
+        "phoneNumber": "+5511999999999",
+        "profilePicture": "https://...",
+        "city": "São Paulo",
+        "state": "SP",
+        "isVerified": true,
+        "isActive": true,
+        "categories": ["beauty", "lifestyle"],
+        "totalCampaigns": 5,
+        "createdAt": "2024-01-15T10:00:00Z"
+      }
+    ],
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "total": 50,
+      "pages": 5
+    }
+  }
+}

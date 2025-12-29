@@ -1,0 +1,74 @@
+meta {
+  name: Update Creator
+  type: http
+  seq: 3
+}
+
+put {
+  url: {{baseUrl}}/admin/creators/{{creatorId}}
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{adminBearer}}
+}
+
+body:json {
+  {
+    "displayName": "Maria Silva Atualizada",
+    "bio": "Influencer de beleza, lifestyle e fitness",
+    "city": "Rio de Janeiro",
+    "state": "RJ",
+    "country": "Brasil",
+    "gender": "female",
+    "isVerified": true,
+    "isActive": true,
+    "categories": ["beauty", "lifestyle", "fitness"]
+  }
+}
+
+docs {
+  Atualiza informações de um creator. Administradores podem atualizar campos que creators não podem, como isVerified e isActive.
+
+  Parâmetros de URL:
+  - creatorId: ID do creator profile
+
+  Headers necessários:
+  - Authorization: Bearer token do admin
+
+  Campos opcionais no body:
+  - displayName: Nome de exibição
+  - bio: Biografia
+  - city: Cidade
+  - state: Estado
+  - country: País
+  - gender: Gênero (female, male, non_binary, prefer_not)
+  - isVerified: Status de verificação (somente admin)
+  - isActive: Status ativo (somente admin)
+  - categories: Array de categorias
+
+  Retorna:
+  - Dados completos atualizados do creator
+
+  Exemplo de resposta:
+  {
+    "id": "creator_123",
+    "userId": "user_456",
+    "displayName": "Maria Silva Atualizada",
+    "name": "Maria Silva",
+    "email": "maria@example.com",
+    "bio": "Influencer de beleza, lifestyle e fitness",
+    "city": "Rio de Janeiro",
+    "state": "RJ",
+    "isVerified": true,
+    "isActive": true,
+    "categories": ["beauty", "lifestyle", "fitness"],
+    "updatedAt": "2024-01-21T10:00:00Z",
+    ...
+  }
+}

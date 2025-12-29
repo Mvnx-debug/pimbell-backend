@@ -1,0 +1,96 @@
+meta {
+  name: Get Available Campaigns
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/creators/campaigns/available?type=paid&status=active&page=1&limit=10
+  body: none
+  auth: bearer
+}
+
+params:query {
+  type: paid
+  status: active
+  page: 1
+  limit: 10
+  ~type: 
+  ~status: 
+  ~page: 
+  ~limit: 
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{creatorBearer}}
+}
+
+vars:pre-request {
+  type: barter
+  status: active
+  page: 1
+  limit: 10
+}
+
+docs {
+  Obtém campanhas disponíveis para o creator (sem convites existentes).
+  
+  Este endpoint retorna apenas campanhas que o creator atual ainda não possui convites,
+  permitindo que ele veja novas oportunidades disponíveis.
+  
+  Headers necessários:
+  - Authorization: Bearer token do creator
+  
+  Query Parameters (opcionais):
+  - type: Tipo da campanha (barter, paid, hybrid)
+  - status: Status da campanha (pending, active, in_progress, completed)
+  - page: Número da página (padrão: 1)
+  - limit: Número de itens por página (padrão: 10, máximo: 100)
+  
+  Tipos válidos:
+  - barter: Campanha de permuta
+  - paid: Campanha paga
+  - hybrid: Campanha híbrida
+  
+  Status válidos:
+  - pending: Pendente
+  - active: Ativa
+  - in_progress: Em progresso
+  - completed: Concluída
+  
+  Filtros aplicados automaticamente:
+  - Exclui campanhas com status 'draft' ou 'cancelled'
+  - Exclui campanhas onde o creator já possui convites
+  - Inclui apenas campanhas ativas (isActive = true)
+  
+  Retorna:
+  - Lista de campanhas disponíveis paginada
+  - Informações detalhadas de cada campanha
+  - Dados de paginação (página atual, total, etc.)
+  
+  Exemplo de resposta:
+  {
+    "data": [
+      {
+        "id": "campaign-id",
+        "name": "Nome da Campanha",
+        "type": "paid",
+        "status": "active",
+        "briefing": "Descrição da campanha...",
+        "coverImage": "https://...",
+        "periodEnd": "2024-12-31T23:59:59.000Z",
+        "baseCreatorPayout": "500.00"
+      }
+    ],
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "total": 25,
+      "pages": 3
+    }
+  }
+}

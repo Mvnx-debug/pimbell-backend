@@ -1,0 +1,47 @@
+meta {
+  name: Release - escrow → influencer
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/ledger/releases
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminBearer}}
+}
+
+body:json {
+  {
+    "campaignId": "{{campaignId}}",
+    "influencerId": "{{influencerId}}",
+    "amountCents": 50000,
+    "idempotencyKey": "release:{{$timestamp}}"
+  }
+}
+
+headers {
+  Content-Type: application/json
+}
+
+script:pre-request {
+  // Gera timestamp único para idempotency
+  bru.setVar("timestamp", Date.now());
+}
+
+docs {
+  Libera fundos do escrow para a carteira do influencer.
+  
+  Este endpoint transfere recursos da carteira de escrow da campanha
+  para a carteira do influencer, efetivando o pagamento pelos serviços
+  prestados.
+  
+  Campos obrigatórios:
+  - campaignId: ID da campanha
+  - influencerId: ID do influencer que receberá os fundos
+  - amountCents: Valor em centavos a ser liberado
+  - idempotencyKey: Chave única para evitar duplicação
+}

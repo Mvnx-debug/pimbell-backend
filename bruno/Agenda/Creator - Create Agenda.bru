@@ -1,0 +1,42 @@
+meta {
+  name: Creator - Create Agenda
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/agenda/creator
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{creatorAuthToken}}
+}
+
+body:json {
+  {
+    "name": "Reunião com cliente 2",
+    "type": "meeting",
+    "priority": "urgent",
+    "date": "2024-02-15T14:30:00.000Z"
+  }
+}
+
+tests {
+  test("Status should be 201", function() {
+    expect(res.getStatus()).to.equal(201);
+  });
+  
+  test("Response should have id", function() {
+    expect(res.getBody().id).to.be.a('string');
+  });
+  
+  test("Response should have correct name", function() {
+    expect(res.getBody().name).to.equal("Reunião com cliente");
+  });
+  
+  test("Response should have creatorUserId", function() {
+    expect(res.getBody().creatorUserId).to.be.a('string');
+  });
+}

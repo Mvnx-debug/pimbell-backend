@@ -1,0 +1,72 @@
+meta {
+  name: Get Creator Partnership
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/creators/campaigns/partnerships/{{campaignId}}
+  body: none
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{creatorBearer}}
+}
+
+vars:pre-request {
+  campaignId: cm123abc456def
+}
+
+docs {
+  Obtém uma campanha específica onde o creator possui convite aceito e parceria ativa.
+  
+  Este endpoint retorna os detalhes de uma campanha específica onde o creator tem um 
+  convite com status 'accepted' e possui uma parceria (partnership) estabelecida com a empresa.
+  
+  Headers necessários:
+  - Authorization: Bearer token do creator
+  
+  Path Parameters:
+  - campaignId: ID da campanha que se deseja buscar
+  
+  Filtros aplicados automaticamente:
+  - Exclui campanhas com status 'draft' ou 'cancelled'
+  - Inclui apenas campanhas ativas (isActive = true)
+  - Filtra apenas convite com status 'accepted' do creator logado
+  - Inclui apenas campanha com parceria estabelecida
+  
+  Retorna:
+  - Detalhes completos da campanha
+  - Informações da parceria (ID, status, valor acordado)
+  
+  Status de resposta:
+  - 200: Campanha com parceria encontrada e retornada com sucesso
+  - 401: Token de autenticação inválido ou ausente
+  - 404: Campanha ou parceria não encontrada para este creator
+  
+  Exemplo de resposta:
+  {
+    "id": "campaign-id",
+    "name": "Nome da Campanha",
+    "type": "paid",
+    "status": "active",
+    "briefing": "Descrição detalhada da campanha...",
+    "coverImage": "https://example.com/image.jpg",
+    "periodEnd": "2024-12-31T23:59:59.000Z",
+    "baseCreatorPayout": "500.00",
+    "partnershipId": "partnership-id",
+    "partnershipStatus": "active",
+    "agreedPrice": "750.00"
+  }
+  
+  Casos de erro:
+  - Se a campanha não existir
+  - Se o creator não possuir convite aceito para a campanha
+  - Se não existir parceria para a campanha
+  - Se a campanha estiver inativa ou cancelada
+}

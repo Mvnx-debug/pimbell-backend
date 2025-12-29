@@ -1,0 +1,25 @@
+meta {
+  name: Add Creator To List
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/companies/creator-favorites/lists/{{list_id}}/creators
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "creatorProfileId": "Zl7lN-9fQ2VMua6BEkXIZ"
+  }
+}
+
+vars:pre-request {
+  list_id: cfl_UnrwzN1lN2iYpdcrN3yk6
+}
+
+settings {
+  encodeUrl: true
+}

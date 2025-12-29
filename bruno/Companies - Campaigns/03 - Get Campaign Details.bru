@@ -1,0 +1,28 @@
+meta {
+  name: Get Campaign Details
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/companies/campaigns/{{campaignId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{companyBearer}}
+}
+
+headers {
+  Content-Type: application/json
+}
+
+docs {
+  Obtém detalhes completos de uma campanha específica.
+  
+  Path parameters:
+  - campaignId: ID da campanha (definido na variável de ambiente)
+  
+  Retorna todos os dados da campanha incluindo demandas, status, etc.
+}

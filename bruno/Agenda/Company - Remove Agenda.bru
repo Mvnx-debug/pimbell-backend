@@ -1,0 +1,19 @@
+meta {
+  name: Company - Remove Agenda
+  type: http
+  seq: 8
+}
+
+delete {
+  url: {{baseUrl}}/agenda/company/{{agenda_id}}
+  body: none
+  auth: inherit
+}
+
+params:query {
+  : 
+}
+
+settings {
+  encodeUrl: true
+}

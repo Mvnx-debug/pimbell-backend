@@ -1,0 +1,43 @@
+meta {
+  name: Approve Withdrawal
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/admin/withdrawals/:id/approve
+  body: none
+  auth: bearer
+}
+
+params:path {
+  id: withdrawal_id_here
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+docs {
+  # Aprovar Solicitação de Saque
+  
+  Endpoint para admins aprovarem uma solicitação de saque.
+  
+  ## Fluxo de Aprovação
+  1. Valida que o status é 'requested'
+  2. Atualiza status para 'approved'
+  3. Cria transferência PIX na Asaas
+  4. Registra payout no ledger
+  5. Atualiza status para 'processing'
+  6. Envia notificação para o creator
+  
+  ## Validações
+  - Solicitação deve existir
+  - Status deve ser 'requested'
+  - Admin deve estar autenticado
+  
+  ## Notificação ao Creator
+  - Título: "Saque aprovado"
+  - Mensagem: "Seu saque de R$ X foi aprovado e está sendo processado"
+}
+

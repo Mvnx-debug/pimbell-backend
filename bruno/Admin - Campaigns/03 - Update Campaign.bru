@@ -1,0 +1,64 @@
+meta {
+  name: 03 - Update Campaign
+  type: http
+  seq: 3
+}
+
+put {
+  url: {{baseUrl}}/admin/campaigns/{{campaignId}}
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{adminBearer}}
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "status": "active",
+    "approvalStatus": "approved",
+    "paymentStatus": "not_applicable",
+    "isActive": true,
+    "visible": true
+  }
+}
+
+docs {
+  # Update Campaign (Admin)
+
+  Atualiza campos administrativos de uma campanha. Apenas campos fornecidos serão atualizados.
+
+  **IMPORTANTE**: Admin só pode editar campos administrativos. Campos de negócio (nome, briefing, deliverables, etc) são gerenciados pela empresa.
+
+  ## URL Parameters
+
+  - `campaignId` (string): ID da campanha
+
+  ## Body Parameters (todos opcionais)
+
+  - `status` (string): Status da campanha
+    - `draft` - Rascunho
+    - `pending` - Pendente
+    - `active` - Ativa
+    - `in_progress` - Em Progresso
+    - `completed` - Concluída
+    - `cancelled` - Cancelada
+
+  - `approvalStatus` (string): Status de aprovação
+    - `pending` - Pendente
+    - `approved` - Aprovada
+    - `rejected` - Rejeitada
+    - `needs_adjustments` - Precisa Ajustes
+
+  - `paymentStatus` (string): Status de pagamento
+    - `pending` - Pendente
+    - `paid` - Pago
+    - `refunded` - Reembolsado
+    - `not_applicable` - Não Aplicável
+
+  - `isActive` (boolean): Se a campanha está ativa no sistema
+
+  - `visible` (boolean): Se a campanha é visível para criadores na plataforma
+}

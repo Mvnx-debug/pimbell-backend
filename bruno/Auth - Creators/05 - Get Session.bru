@@ -1,0 +1,37 @@
+meta {
+  name: Get Session
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{baseUrl}}/creator/auth/get-session
+  body: none
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{creatorBearer}}
+}
+
+docs {
+  Obtém informações da sessão atual do creator.
+  
+  Headers necessários:
+  - Authorization: Bearer token ou cookie de sessão
+  
+  Retorna:
+  - Dados do usuário logado
+  - Informações da sessão
+  - Status de verificação de email/telefone
+  
+  Configurações de sessão:
+  - Expira em 7 dias
+  - Cache de cookie por 5 minutos
+  - Atualização automática a cada 24h
+  - Suporte a Expo/React Native
+}

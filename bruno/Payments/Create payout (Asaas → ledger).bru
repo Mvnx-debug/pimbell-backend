@@ -1,0 +1,47 @@
+meta {
+  name: Create payout (Asaas → ledger)
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/payments/payouts
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminBearer}}
+}
+
+body:json {
+  {
+    "influencerId": "{{influencerId}}",
+    "amountCents": 50000,
+    "platformFeePercent": 5,
+    "asaasRecipientId": "{{asaasRecipientId}}",
+    "description": "Saque Influencer",
+    "idempotencyKey": "payout:{{$timestamp}}"
+  }
+}
+
+headers {
+  Content-Type: application/json
+}
+
+script:pre-request {
+  // Gera timestamp único para idempotency
+  bru.setVar("timestamp", Date.now());
+}
+
+docs {
+  Cria um payout do sistema para o Asaas, transferindo valor para influencer.
+  
+  Campos obrigatórios:
+  - influencerId: ID do influencer no sistema
+  - amountCents: Valor em centavos para saque
+  - platformFeePercent: Percentual de taxa da plataforma
+  - asaasRecipientId: ID do recipient no Asaas
+  - description: Descrição do payout
+  - idempotencyKey: Chave de idempotência única
+}

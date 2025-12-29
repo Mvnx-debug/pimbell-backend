@@ -1,0 +1,39 @@
+meta {
+  name: Sign Up with Email OTP
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/creator/auth/sign-up/email
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "email": "creator@exemplo.com",
+    "name": "João Creator",
+    "callbackURL": "{{baseUrl}}/dashboard"
+  }
+}
+
+docs {
+  Registra um novo creator ou inicia login com OTP por email.
+  
+  Campos obrigatórios:
+  - email: Email do creator
+  - name: Nome do creator (apenas para registro)
+  - callbackURL: URL para redirecionamento após autenticação
+  
+  Retorna:
+  - Envia OTP por email
+  - Token temporário para verificação
+  
+  Nota: Creators podem se registrar via OTP (disableSignUp: false)
+  Configuração: requireEmailVerification: true
+}

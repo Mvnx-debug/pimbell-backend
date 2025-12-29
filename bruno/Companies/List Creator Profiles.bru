@@ -1,0 +1,61 @@
+meta {
+  name: List Creator Profiles
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{base_url}}/companies/creator-profiles?page={{page}}&limit={{limit}}&search={{search}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{company_token}}
+}
+
+params:query {
+  page: {{page}}
+  limit: {{limit}}
+  search: {{search}}
+}
+
+vars {
+  page: 1
+  limit: 10
+  search: 
+}
+
+tests {
+  test("Status should be 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+  
+  test("Response should have data array", function() {
+    const jsonData = res.getBody();
+    expect(jsonData).to.have.property('data');
+    expect(jsonData.data).to.be.an('array');
+  });
+  
+  test("Response should have pagination info", function() {
+    const jsonData = res.getBody();
+    expect(jsonData).to.have.property('pagination');
+    expect(jsonData.pagination).to.have.property('page');
+    expect(jsonData.pagination).to.have.property('limit');
+    expect(jsonData.pagination).to.have.property('total');
+    expect(jsonData.pagination).to.have.property('totalPages');
+  });
+  
+  test("Creator profiles should have required fields", function() {
+    const jsonData = res.getBody();
+    if (jsonData.data.length > 0) {
+      const profile = jsonData.data[0];
+      expect(profile).to.have.property('id');
+      expect(profile).to.have.property('displayName');
+      expect(profile).to.have.property('isVerified');
+      expect(profile).to.have.property('isActive');
+      expect(profile).to.have.property('createdAt');
+      expect(profile).to.have.property('updatedAt');
+    }
+  });
+}

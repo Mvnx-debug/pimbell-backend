@@ -1,0 +1,62 @@
+meta {
+  name: Creator Send Delivery
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/campaign-creator-delivery/send
+  body: multipartForm
+  auth: bearer
+}
+
+headers {
+  Content-Type: multipart/form-data
+}
+
+auth:bearer {
+  token: {{creator_token}}
+}
+
+body:multipart-form {
+  partnershipId: qU88kldPfGomViFsJLN9Q
+  partnershipDeliverableId: TacBbAVp5dkeOVXYZsQ2C
+  description: Descrição da entrega de campanha
+  notes: Notas adicionais sobre a entrega
+  asset: @file(/Users/raulneto/Downloads/foto.jpeg)
+}
+
+tests {
+  test("Status should be 201", function() {
+    expect(res.getStatus()).to.equal(201);
+  });
+  
+  test("Response should have delivery data", function() {
+    const data = res.getBody();
+    expect(data).to.have.property('id');
+    expect(data).to.have.property('partnershipId');
+    expect(data).to.have.property('status');
+    expect(data).to.have.property('submittedAt');
+  });
+}
+
+docs {
+  # Creator Send Delivery
+  
+  Esta requisição permite que um creator envie uma entrega para uma campanha.
+  
+  ## Parâmetros obrigatórios:
+  - `partnershipId`: ID da parceria da campanha
+  - `partnershipDeliverableId`: ID do deliverable da parceria
+  
+  ## Parâmetros opcionais:
+  - `description`: Descrição da entrega
+  - `notes`: Notas adicionais sobre a entrega
+  - `asset`: Arquivo de asset da entrega (imagem, vídeo, etc.)
+  
+  ## Autenticação:
+  Requer token JWT de creator no header Authorization.
+  
+  ## Resposta:
+  Retorna os dados da entrega criada com status 201.
+}

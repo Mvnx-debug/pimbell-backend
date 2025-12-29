@@ -1,0 +1,40 @@
+meta {
+  name: Verify Phone OTP
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/creator/auth/verify-phone-number
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "phoneNumber": "+5511999999999",
+    "otp": "123456"
+  }
+}
+
+docs {
+  Verifica o código OTP enviado por SMS para criadores.
+  
+  Campos obrigatórios:
+  - phoneNumber: Número de telefone usado no registro
+  - otp: Código de 6 dígitos recebido por SMS
+  
+  Retorna:
+  - Token de sessão válido
+  - Dados do usuário autenticado
+  - Cria conta automaticamente se não existir
+  
+  Configurações:
+  - OTP válido por 5 minutos
+  - Máximo 3 tentativas
+  - Validação de formato de telefone
+}

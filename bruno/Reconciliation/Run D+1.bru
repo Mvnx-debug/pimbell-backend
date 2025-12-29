@@ -1,0 +1,39 @@
+meta {
+  name: Run D+1 Reconciliation
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/reconciliation/run?date={{reconcileDate}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminBearer}}
+}
+
+params:query {
+  date: {{reconcileDate}}
+}
+
+docs {
+  Executa o processo de reconciliação D+1 para uma data específica.
+  
+  Este endpoint processa a reconciliação entre as transações do sistema
+  interno (ledger) e as transações registradas no Asaas para um dia
+  específico.
+  
+  Parâmetros de Query:
+  - date: Data para reconciliação no formato YYYY-MM-DD
+  
+  O processo de reconciliação:
+  1. Busca todas as transações do dia especificado
+  2. Compara com dados do Asaas
+  3. Identifica discrepâncias
+  4. Gera relatório de reconciliação
+  
+  IMPORTANTE: Execute sempre D+1 (dia seguinte) para garantir que
+  todas as transações foram processadas pelos sistemas.
+}

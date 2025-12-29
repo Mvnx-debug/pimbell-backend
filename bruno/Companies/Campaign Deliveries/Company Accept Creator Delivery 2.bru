@@ -1,0 +1,23 @@
+meta {
+  name: Company Accept Creator Delivery 2
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/campaign-company-delivery/accept/{{delivery_id}}
+  body: none
+  auth: inherit
+}
+
+params:query {
+  : 
+}
+
+vars:pre-request {
+  delivery_id: eCOIOWNgGviz13BSfBW_K
+}
+
+settings {
+  encodeUrl: true
+}

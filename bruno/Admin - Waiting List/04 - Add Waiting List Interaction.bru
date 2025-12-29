@@ -1,0 +1,60 @@
+meta {
+  name: Add Waiting List Interaction
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/admin/waiting-list/wl_123/interactions
+  body: json
+  auth: bearer
+}
+
+body:json {
+  {
+    "type": "email",
+    "subject": "Apresentação da plataforma Pimbell",
+    "description": "Enviado e-mail com apresentação da plataforma, case studies e proposta comercial. Cliente demonstrou interesse em campanhas de tecnologia.",
+    "outcome": "positive",
+    "nextActionDate": "2024-01-22T10:00:00Z",
+    "performedBy": "admin_456"
+  }
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{adminBearer}}
+}
+
+docs {
+  Adiciona uma nova interação a uma entrada específica da waiting list.
+  
+  Parâmetros de path:
+  - id: ID único da entrada na waiting list
+  
+  Campos do body:
+  - type: Tipo de interação (obrigatório) - email, call, meeting, etc.
+  - subject: Assunto da interação (opcional)
+  - description: Descrição detalhada da interação (opcional)
+  - outcome: Resultado da interação (opcional) - positive, negative, neutral
+  - nextActionDate: Data para próxima ação (opcional)
+  - performedBy: ID do admin que realizou a interação (obrigatório)
+  
+  Headers necessários:
+  - Authorization: Bearer token do admin
+  
+  Retorna:
+  - Confirmação de que a interação foi adicionada com sucesso
+  
+  Exemplo de resposta:
+  {
+    "message": "Interação adicionada com sucesso"
+  }
+  
+  Códigos de erro:
+  - 404: Entrada não encontrada
+  - 400: Dados inválidos
+}

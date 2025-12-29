@@ -1,0 +1,26 @@
+meta {
+  name: List Creators Invite Status
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{baseUrl}}/campaigns/{{campaignId}}/partnerships/creators-by-invite-status?page=1&limit=10&search&inviteStatus=sent
+  body: none
+  auth: inherit
+}
+
+params:query {
+  page: 1
+  limit: 10
+  search: 
+  inviteStatus: sent
+}
+
+vars:pre-request {
+  campaignId: -527Mly2tCZi5IE8F52Ey
+}
+
+settings {
+  encodeUrl: true
+}

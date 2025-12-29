@@ -1,0 +1,54 @@
+meta {
+  name: Creator View Offer and Negotiate
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{baseUrl}}/creators/campaigns/invites/offers/{{offer_id}}/negotiate
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{creator_token}}
+}
+
+vars:pre-request {
+  offer_id: zSZAJ01zfmYDbdXOai9KF
+}
+
+assert {
+  res.status: eq 200
+  res.body.message: eq "Offer status updated to negotiating successfully"
+  res.body.offer: isDefined
+  res.body.offer.status: eq "negotiating"
+  res.body.offer.id: eq {{offer_id}}
+  res.body.offer.updatedAt: isDefined
+}
+
+tests {
+  test("Should return 200 status", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+  
+  test("Should have success message", function() {
+    expect(res.getBody().message).to.equal("Offer status updated to negotiating successfully");
+  });
+  
+  test("Should have offer data", function() {
+    const body = res.getBody();
+    expect(body.offer).to.be.an('object');
+    expect(body.offer.status).to.equal('negotiating');
+    expect(body.offer.id).to.be.a('string');
+    expect(body.offer.updatedAt).to.be.a('string');
+  });
+  
+  test("Should have campaign and invite data", function() {
+    const offer = res.getBody().offer;
+    expect(offer.campaign).to.be.an('object');
+    expect(offer.campaign.name).to.be.a('string');
+    expect(offer.invite).to.be.an('object');
+    expect(offer.invite.id).to.be.a('string');
+  });
+}

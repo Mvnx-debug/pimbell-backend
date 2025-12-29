@@ -1,0 +1,35 @@
+meta {
+  name: Get Withdrawal Details
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/admin/withdrawals/:id
+  body: none
+  auth: bearer
+}
+
+params:path {
+  id: withdrawal_id_here
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+docs {
+  # Detalhes da Solicitação de Saque
+  
+  Endpoint para admins visualizarem detalhes completos de uma solicitação de saque.
+  
+  ## Informações Retornadas
+  - Dados do creator (nome, profileId)
+  - Chave PIX e tipo
+  - Valores (bruto, taxa, líquido)
+  - Status atual
+  - IDs de referência (Asaas, Journal)
+  - Dados de aprovação/rejeição (quem, quando, motivo)
+  - Mensagens de erro (se houver)
+}
+

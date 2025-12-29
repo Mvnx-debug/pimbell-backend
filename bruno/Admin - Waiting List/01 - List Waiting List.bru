@@ -1,0 +1,67 @@
+meta {
+  name: List Waiting List
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/admin/waiting-list
+  body: none
+  auth: bearer
+}
+
+query {
+  page: 1
+  limit: 10
+  status: pending
+  priority: normal
+  search: João
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{adminBearer}}
+}
+
+docs {
+  Lista empresas na waiting list com paginação e filtros para administradores.
+  
+  Parâmetros de query:
+  - page: Número da página (padrão: 1)
+  - limit: Itens por página (padrão: 10)
+  - status: Filtro por status (pending, contacted, converted, rejected)
+  - priority: Filtro por prioridade (low, normal, high, urgent)
+  - search: Busca por nome, email ou empresa
+  
+  Headers necessários:
+  - Authorization: Bearer token do admin
+  
+  Retorna:
+  - Lista paginada de empresas na waiting list
+  - Informações de paginação (total, páginas, etc.)
+  - Dados completos de cada entrada incluindo status e prioridade
+  
+  Exemplo de resposta:
+  {
+    "data": [
+      {
+        "id": "wl_123",
+        "contactName": "João Silva",
+        "contactEmail": "joao@empresa.com",
+        "corporateName": "ACME LTDA",
+        "status": "pending",
+        "priority": "normal",
+        "createdAt": "2024-01-15T10:00:00Z"
+      }
+    ],
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "total": 25,
+      "pages": 3
+    }
+  }
+}

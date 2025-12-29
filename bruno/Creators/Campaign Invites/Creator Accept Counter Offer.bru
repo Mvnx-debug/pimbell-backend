@@ -1,0 +1,44 @@
+meta {
+  name: Creator Accept Counter Offer
+  type: http
+  seq: 5
+}
+
+put {
+  url: {{baseUrl}}/creators/campaigns/invites/offers/{{offer_id}}/accept
+  body: none
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{creator_token}}
+}
+
+vars:pre-request {
+  offer_id: 4_diLJH5UxosaZUYqoEhW
+}
+
+tests {
+  test("Status should be 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+  
+  test("Response should contain partnership data", function() {
+    const data = res.getBody();
+    expect(data).to.have.property('id');
+    expect(data).to.have.property('campaignId');
+    expect(data).to.have.property('creatorProfileId');
+    expect(data).to.have.property('status');
+    expect(data.status).to.equal('active');
+  });
+  
+  test("Response should contain deliverables", function() {
+    const data = res.getBody();
+    expect(data).to.have.property('deliverables');
+    expect(data.deliverables).to.be.an('array');
+  });
+}

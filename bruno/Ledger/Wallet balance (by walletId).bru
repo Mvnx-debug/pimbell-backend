@@ -1,0 +1,29 @@
+meta {
+  name: Wallet balance (by walletId)
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/ledger/wallets/{{walletId}}/balance
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminBearer}}
+}
+
+docs {
+  Consulta o saldo atual de uma carteira específica.
+  
+  Este endpoint retorna o saldo atual de qualquer carteira no sistema
+  usando seu ID único.
+  
+  Parâmetros de URL:
+  - walletId: ID único da carteira
+  
+  Retorna:
+  - Saldo atual da carteira em centavos
+  - Metadados adicionais da carteira
+}

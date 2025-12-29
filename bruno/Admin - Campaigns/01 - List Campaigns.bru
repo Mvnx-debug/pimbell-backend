@@ -1,0 +1,38 @@
+meta {
+  name: 01 - List Campaigns
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/admin/campaigns?page=1&limit=10
+  body: none
+  auth: none
+}
+
+params:query {
+  page: 1
+  limit: 10
+}
+
+headers {
+  Authorization: Bearer {{adminBearer}}
+}
+
+docs {
+  # List Campaigns
+
+  Lista todas as campanhas da plataforma com paginação, busca e filtros.
+
+  ## Query Parameters
+
+  - `page` (number, opcional): Número da página (padrão: 1)
+  - `limit` (number, opcional): Itens por página (padrão: 10)
+  - `search` (string, opcional): Busca por nome da campanha ou nome da organização
+  - `status` (string, opcional): Filtro por status (draft, pending, active, in_progress, completed, cancelled)
+  - `type` (string, opcional): Filtro por tipo (barter, paid, hybrid)
+  - `organizationId` (string, opcional): Filtro por ID da organização
+  - `approvalStatus` (string, opcional): Filtro por status de aprovação (pending, approved, rejected, needs_adjustments)
+  - `isActive` (boolean, opcional): Filtrar campanhas ativas/inativas
+  - `visible` (boolean, opcional): Filtrar campanhas visíveis/invisíveis
+}

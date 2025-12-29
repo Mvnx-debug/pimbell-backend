@@ -1,0 +1,63 @@
+meta {
+  name: Company Accept Creator Delivery
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{base_url}}/campaign-company-delivery/accept/{{delivery_id}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{company_token}}
+}
+
+vars {
+  delivery_id: delivery_id_here
+}
+
+headers {
+  Content-Type: application/json
+}
+
+docs {
+  # Company Accept Creator Delivery
+  
+  Esta requisição permite que uma empresa aceite uma entrega de campanha enviada por um creator.
+  
+  ## Parâmetros da URL:
+  - `deliveryId`: ID da entrega que será aceita (passado como parâmetro na URL)
+  
+  ## Autenticação:
+  Requer token JWT de empresa no header Authorization.
+  
+  ## Validações:
+  - A entrega deve pertencer a uma campanha da organização ativa
+  - A entrega deve estar com status 'awaiting_review'
+  - O usuário deve ter uma organização ativa na sessão
+  
+  ## Resposta:
+  Retorna os dados da entrega atualizada com status 'approved' e timestamps de aprovação.
+}
+
+tests {
+  test("Status should be 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+  
+  test("Response should have success message", function() {
+    const data = res.getBody();
+    expect(data).to.have.property('message');
+    expect(data.message).to.equal('Entrega aceita com sucesso');
+  });
+  
+  test("Response should have delivery data", function() {
+    const data = res.getBody();
+    expect(data).to.have.property('delivery');
+    expect(data.delivery).to.have.property('id');
+    expect(data.delivery).to.have.property('status');
+    expect(data.delivery.status).to.equal('approved');
+  });
+}

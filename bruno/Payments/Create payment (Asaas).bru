@@ -1,0 +1,45 @@
+meta {
+  name: Create payment (Asaas)
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/payments
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminBearer}}
+}
+
+body:json {
+  {
+    "asaasCustomerId": "{{asaasCustomerId}}",
+    "amountCents": 100000,
+    "billingType": "PIX",
+    "description": "Depósito Empresa",
+    "externalReference": "deposit:{{$timestamp}}"
+  }
+}
+
+headers {
+  Content-Type: application/json
+}
+
+script:pre-request {
+  // Gera timestamp único para cada requisição
+  bru.setVar("timestamp", Date.now());
+}
+
+docs {
+  Cria um novo pagamento no Asaas para depósito de empresa.
+  
+  Campos obrigatórios:
+  - asaasCustomerId: ID do customer no Asaas
+  - amountCents: Valor em centavos (ex: 100000 = R$ 1000,00)
+  - billingType: Tipo de cobrança (PIX, BOLETO, CREDIT_CARD, etc.)
+  - description: Descrição do pagamento
+  - externalReference: Referência externa única
+}

@@ -1,0 +1,40 @@
+meta {
+  name: Verify Email OTP
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/creator/auth/verify-email
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "email": "creator@exemplo.com",
+    "otp": "227035"
+  }
+}
+
+docs {
+  Verifica o código OTP enviado por email para criadores.
+  
+  Campos obrigatórios:
+  - email: Email do creator
+  - otp: Código de 6 dígitos recebido por email
+  
+  Retorna:
+  - Token de sessão válido
+  - Dados do usuário autenticado
+  - Cria conta automaticamente se não existir
+  
+  Configurações:
+  - OTP válido por 5 minutos
+  - Máximo 3 tentativas
+  - requireEmailVerification: true
+}

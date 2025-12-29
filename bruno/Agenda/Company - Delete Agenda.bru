@@ -1,0 +1,35 @@
+meta {
+  name: Company - Delete Agenda
+  type: http
+  seq: 12
+}
+
+delete {
+  url: {{baseUrl}}/agenda/company/{{agendaId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{companyAuthToken}}
+}
+
+vars {
+  agendaId: agenda-id-here
+}
+
+tests {
+  test("Status should be 200 or 204", function() {
+    const status = res.getStatus();
+    expect([200, 204]).to.include(status);
+  });
+  
+  test("Response should confirm deletion", function() {
+    const status = res.getStatus();
+    if (status === 200) {
+      const body = res.getBody();
+      expect(body).to.have.property('message');
+      expect(body.message).to.include('deleted');
+    }
+  });
+}

@@ -1,0 +1,19 @@
+meta {
+  name: Get Partnership Deliverables
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/company/campaigns/partnerships/{{partnership_id}}/deliverables
+  body: none
+  auth: inherit
+}
+
+vars:pre-request {
+  partnership_id: NGIizooEcha3NXSgrsSRk
+}
+
+settings {
+  encodeUrl: true
+}

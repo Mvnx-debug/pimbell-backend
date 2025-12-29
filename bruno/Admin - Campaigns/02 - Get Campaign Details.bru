@@ -1,0 +1,29 @@
+meta {
+  name: 02 - Get Campaign Details
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/admin/campaigns/{{campaignId}}
+  body: none
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{adminBearer}}
+}
+
+docs {
+  # Get Campaign Details
+
+  Retorna detalhes completos de uma campanha incluindo:
+  - Informações básicas da campanha
+  - Dados da organização dona
+  - Deliverables configurados
+  - Estatísticas de parcerias (total, ativas, concluídas, canceladas)
+
+  ## URL Parameters
+
+  - `campaignId` (string): ID da campanha
+}

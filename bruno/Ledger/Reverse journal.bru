@@ -1,0 +1,44 @@
+meta {
+  name: Reverse journal
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{baseUrl}}/ledger/reverse
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminBearer}}
+}
+
+body:json {
+  {
+    "originalJournalId": "{{journalId}}",
+    "idempotencyKey": "reverse:{{$timestamp}}"
+  }
+}
+
+headers {
+  Content-Type: application/json
+}
+
+script:pre-request {
+  // Gera timestamp único para idempotency
+  bru.setVar("timestamp", Date.now());
+}
+
+docs {
+  Reverte uma transação do ledger (journal entry).
+  
+  Este endpoint cria uma transação reversa para desfazer os efeitos
+  de uma transação anterior no sistema de ledger.
+  
+  Campos obrigatórios:
+  - originalJournalId: ID da transação original a ser revertida
+  - idempotencyKey: Chave única para evitar duplicação
+  
+  ATENÇÃO: Esta operação é irreversível e deve ser usada com cuidado.
+}

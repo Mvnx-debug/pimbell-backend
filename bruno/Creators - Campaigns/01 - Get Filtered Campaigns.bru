@@ -1,0 +1,66 @@
+meta {
+  name: Get Filtered Campaigns
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/creators/campaigns?type=hybrid&status=active&page=1&limit=10
+  body: none
+  auth: bearer
+}
+
+params:query {
+  type: hybrid
+  status: active
+  page: 1
+  limit: 10
+  ~type: 
+  ~status: 
+  ~page: 
+  ~limit: 
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{creatorBearer}}
+}
+
+vars:pre-request {
+  type: barter
+  status: active
+  page: 1
+  limit: 10
+}
+
+docs {
+  Obtém campanhas filtradas para creators.
+  
+  Headers necessários:
+  - Authorization: Bearer token do creator
+  
+  Query Parameters (opcionais):
+  - type: Tipo da campanha (barter, paid, hybrid)
+  - status: Status da campanha (pending, active, in_progress, completed)
+  - page: Número da página (padrão: 1)
+  - limit: Número de itens por página (padrão: 10, máximo: 100)
+  
+  Tipos válidos:
+  - barter: Campanha de permuta
+  - paid: Campanha paga
+  - hybrid: Campanha híbrida
+  
+  Status válidos:
+  - pending: Pendente
+  - active: Ativa
+  - in_progress: Em progresso
+  - completed: Concluída
+  
+  Retorna:
+  - Lista de campanhas filtradas
+  - Informações detalhadas de cada campanha
+  - Dados relevantes para o creator
+}

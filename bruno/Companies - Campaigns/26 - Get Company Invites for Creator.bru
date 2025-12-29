@@ -1,0 +1,119 @@
+meta {
+  name: Get Company Invites for Creator
+  type: http
+  seq: 26
+}
+
+get {
+  url: {{baseUrl}}/companies/campaigns/invites/creator/{{creatorProfileId}}?page=1&limit=10
+  body: none
+  auth: bearer
+}
+
+params:query {
+  page: 1
+  limit: 10
+  search: 
+  ~page: 
+  ~limit: 
+  ~search: 
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{companyBearer}}
+}
+
+vars:pre-request {
+  creatorProfileId: creator-profile-123
+  page: 1
+  limit: 10
+}
+
+docs {
+  Lista todos os convites que a empresa fez para um creator específico.
+  
+  Este endpoint retorna informações detalhadas sobre os convites enviados pela empresa
+  para um creator específico, incluindo:
+  - Dados completos da campanha
+  - Informações do creator
+  - Última oferta com status e preço
+  - Entregáveis detalhados da oferta
+  
+  Headers necessários:
+  - Authorization: Bearer token da empresa
+  
+  Path Parameters:
+  - creatorProfileId: ID do perfil do creator (obrigatório)
+  
+  Query Parameters (opcionais):
+  - page: Número da página (padrão: 1)
+  - limit: Número de itens por página (padrão: 10, máximo: 100)
+  - search: Busca por nome da campanha ou nome do creator
+  
+  Resposta inclui:
+  - Lista paginada de convites (ordem decrescente - mais recente primeiro)
+  - Para cada convite:
+    - Status do convite (pending, sent, viewed, accepted, rejected, expired)
+    - Datas de envio, visualização, resposta e expiração
+    - Informações completas da campanha (nome, tipo, briefing, etc.)
+    - Dados do creator (nome, bio, foto, verificação)
+    - Última oferta negociada com:
+      - Preço proposto
+      - Quem fez a proposta (company ou creator)
+      - Status da oferta
+      - Lista detalhada dos entregáveis
+  
+  Casos de uso:
+  - Acompanhar histórico de negociação com um creator
+  - Ver status de todas as campanhas propostas para um creator
+  - Analisar entregáveis acordados em cada proposta
+  - Monitorar prazos de expiração dos convites
+  
+  Exemplo de resposta:
+  {
+    "data": [
+      {
+        "id": "invite-123",
+        "status": "accepted",
+        "sentAt": "2024-01-15T10:00:00.000Z",
+        "expiresAt": "2024-01-17T10:00:00.000Z",
+        "campaign": {
+          "id": "campaign-456",
+          "name": "Campanha Verão 2024",
+          "type": "paid",
+          "status": "active",
+          "briefing": "Promoção de produtos de verão..."
+        },
+        "creator": {
+          "id": "creator-789",
+          "displayName": "João Creator",
+          "isVerified": true
+        },
+        "latestOffer": {
+          "id": "offer-101",
+          "proposedBy": "creator", 
+          "price": "1500.00",
+          "status": "accepted",
+          "deliverables": [
+            {
+              "platform": "instagram",
+              "deliverableType": "post",
+              "displayName": "Post do Instagram",
+              "notes": "1 post no feed com produto"
+            }
+          ]
+        }
+      }
+    ],
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "total": 3,
+      "pages": 1
+    }
+  }
+}

@@ -1,0 +1,108 @@
+meta {
+  name: Get Available Campaigns for Creator
+  type: http
+  seq: 27
+}
+
+get {
+  url: {{baseUrl}}/companies/campaigns/invites/available-for-creator/{{creatorProfileId}}?page=1&limit=10
+  body: none
+  auth: bearer
+}
+
+params:query {
+  page: 1
+  limit: 10
+  search: 
+  ~page: 
+  ~limit: 
+  ~search: 
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{companyBearer}}
+}
+
+vars:pre-request {
+  creatorProfileId: creator-profile-123
+  page: 1
+  limit: 10
+}
+
+docs {
+  Lista todas as campanhas da empresa disponíveis para convidar um creator específico.
+  
+  Este endpoint retorna campanhas da empresa para as quais ainda não foi enviado
+  convite para o creator específico, permitindo que a empresa veja quais campanhas
+  pode propor para esse creator.
+  
+  Headers necessários:
+  - Authorization: Bearer token da empresa
+  
+  Path Parameters:
+  - creatorProfileId: ID do perfil do creator (obrigatório)
+  
+  Query Parameters (opcionais):
+  - page: Número da página (padrão: 1)
+  - limit: Número de itens por página (padrão: 10, máximo: 100)
+  - search: Busca por nome da campanha ou briefing
+  
+  Filtros aplicados automaticamente:
+  - Apenas campanhas da empresa autenticada
+  - Campanhas ativas (isActive = true)
+  - Exclui campanhas com status 'draft' ou 'cancelled'
+  - Exclui campanhas que já têm convites para o creator específico
+  
+  Resposta inclui:
+  - Lista paginada de campanhas (ordem decrescente - mais recente primeiro)
+  - Para cada campanha:
+    - Informações completas da campanha (nome, tipo, briefing, etc.)
+    - Entregáveis padrão configurados para a campanha
+    - Datas de período e valor base para creators
+  
+  Casos de uso:
+  - Empresa quer convidar um creator específico
+  - Ver quais campanhas estão disponíveis para propostas
+  - Filtrar campanhas por nome ou conteúdo do briefing
+  - Verificar entregáveis que serão propostos
+  
+  Exemplo de resposta:
+  {
+    "data": [
+      {
+        "id": "campaign-456",
+        "name": "Campanha Verão 2024",
+        "type": "paid",
+        "status": "active",
+        "briefing": "Promoção de produtos de verão...",
+        "coverImage": "https://...",
+        "baseCreatorPayout": "1000.00",
+        "deliverables": [
+          {
+            "id": "deliverable-123",
+            "platform": "instagram",
+            "deliverableType": "post",
+            "displayName": "Post do Instagram",
+            "notes": "1 post no feed"
+          }
+        ]
+      }
+    ],
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "total": 5,
+      "pages": 1
+    }
+  }
+  
+  Fluxo típico:
+  1. Empresa busca creator no sistema
+  2. Acessa este endpoint para ver campanhas disponíveis
+  3. Seleciona campanha(s) de interesse
+  4. Usa outro endpoint para criar convite com oferta personalizada
+}

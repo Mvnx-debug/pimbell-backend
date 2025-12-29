@@ -1,0 +1,89 @@
+meta {
+  name: Get Pending Deliverables
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/creator/campaign-deliverables/pending?page=1&limit=10
+  body: none
+  auth: bearer
+}
+
+params:query {
+  page: 1
+  limit: 10
+}
+
+auth:bearer {
+  token: {{creatorBearer}}
+}
+
+docs {
+  # Get Pending Deliverables
+  
+  Este endpoint retorna os deliverables que o creator se comprometeu a entregar e ainda estão pendentes.
+  
+  ## Endpoint
+  `GET /creators/campaign-deliverables/pending`
+  
+  ## Autenticação
+  Requer token Bearer de creator no header Authorization.
+  
+  ## Parâmetros de Query (Opcionais)
+  - `page` (number): Número da página (padrão: 1)
+  - `limit` (number): Itens por página (padrão: 10, máximo: 50)
+  
+  ## Resposta de Sucesso (200 OK)
+  ```json
+  {
+    "data": [
+      {
+        "id": "deliverable_id",
+        "status": "pending",
+        "dueDate": "2024-02-15T23:59:59.000Z",
+        "notes": "Notas do deliverable",
+        "createdAt": "2024-01-15T10:00:00.000Z",
+        "partnership": {
+          "id": "partnership_id",
+          "status": "active",
+          "agreedPrice": "500.00",
+          "startedAt": "2024-01-15T10:00:00.000Z"
+        },
+        "campaign": {
+          "id": "campaign_id",
+          "name": "Campanha de Verão 2024",
+          "type": "paid",
+          "status": "active",
+          "briefing": "Briefing da campanha...",
+          "coverImage": "https://example.com/image.jpg",
+          "periodStart": "2024-01-01T00:00:00.000Z",
+          "periodEnd": "2024-03-31T23:59:59.000Z"
+        }
+      }
+    ],
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "total": 25,
+      "totalPages": 3,
+      "hasNextPage": true,
+      "hasPreviousPage": false
+    }
+  }
+  ```
+  
+  ## Resposta de Erro (401 Unauthorized)
+  ```json
+  {
+    "statusCode": 401,
+    "message": "Unauthorized"
+  }
+  ```
+  
+  ## Observações
+  - Retorna apenas deliverables com status "pending" de partnerships "active"
+  - Os deliverables são ordenados por data limite (dueDate) em ordem decrescente
+  - Inclui informações completas da campanha e partnership associadas
+  - Suporta paginação para lidar com grandes volumes de dados
+}

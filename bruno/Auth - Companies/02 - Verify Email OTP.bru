@@ -1,0 +1,39 @@
+meta {
+  name: Verify Email OTP
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/company/auth/verify-email
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "email": "empresa@exemplo.com",
+    "otp": "123456"
+  }
+}
+
+docs {
+  Verifica o código OTP enviado por email para empresas.
+  
+  Campos obrigatórios:
+  - email: Email da empresa
+  - otp: Código de 6 dígitos recebido por email
+  
+  Retorna:
+  - Token de sessão válido
+  - Dados do usuário autenticado
+  - Cookie de sessão (company-session)
+  
+  Configurações:
+  - OTP válido por 5 minutos
+  - Máximo 3 tentativas
+}

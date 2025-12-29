@@ -1,0 +1,54 @@
+meta {
+  name: Reject Withdrawal
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/admin/withdrawals/:id/reject
+  body: json
+  auth: bearer
+}
+
+params:path {
+  id: withdrawal_id_here
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+body:json {
+  {
+    "reason": "Dados bancários inválidos"
+  }
+}
+
+docs {
+  # Rejeitar Solicitação de Saque
+  
+  Endpoint para admins rejeitarem uma solicitação de saque.
+  
+  ## Body (opcional)
+  ```json
+  {
+    "reason": "Motivo da rejeição (opcional)"
+  }
+  ```
+  
+  ## Fluxo de Rejeição
+  1. Valida que o status é 'requested'
+  2. Atualiza status para 'rejected'
+  3. Registra motivo da rejeição (se fornecido)
+  4. Envia notificação para o creator
+  
+  ## Validações
+  - Solicitação deve existir
+  - Status deve ser 'requested'
+  - Admin deve estar autenticado
+  
+  ## Notificação ao Creator
+  - Título: "Saque rejeitado"
+  - Mensagem: "Seu saque de R$ X foi rejeitado. {motivo}"
+}
+

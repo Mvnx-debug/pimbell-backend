@@ -1,0 +1,58 @@
+meta {
+  name: Convert Waiting List to Customer
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/admin/waiting-list/RIxICBA9ZrmbvLdyFx5ni/convert
+  body: none
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{adminBearer}}
+}
+
+docs {
+  Converte uma entrada da waiting list em cliente ativo.
+  
+  Parâmetros de path:
+  - id: ID único da entrada na waiting list
+  
+  Headers necessários:
+  - Authorization: Bearer token do admin
+  
+  Processo de conversão:
+  1. Cria uma nova organização baseada nos dados da waiting list
+  2. Cria um usuário administrador para a organização
+  3. Atualiza o status da waiting list para "converted"
+  4. Registra a data de conversão
+  
+  Retorna:
+  - ID da organização criada
+  - ID do usuário administrador criado
+  - Confirmação da conversão
+  
+  Exemplo de resposta:
+  {
+    "organizationId": "org_456",
+    "userId": "user_789",
+    "message": "Lead convertido em cliente com sucesso"
+  }
+  
+  Códigos de erro:
+  - 404: Entrada não encontrada
+  - 409: Erro ao criar organização/usuário
+  - 500: Erro interno do servidor
+  
+  Observações:
+  - Esta operação é irreversível
+  - O lead será removido da waiting list ativa
+  - Uma nova organização será criada com os dados fornecidos
+  - O usuário criado terá acesso completo à plataforma
+}

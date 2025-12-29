@@ -1,0 +1,42 @@
+meta {
+  name: Update Organization Logo
+  type: http
+  seq: 99
+}
+
+patch {
+  url: {{baseUrl}}/companies/organization/logo
+  body: multipartForm
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{companyBearer}}
+}
+
+body:multipart-form {
+  logo: @file(logo.png)
+}
+
+headers {
+  Content-Type: multipart/form-data
+}
+
+docs {
+  Atualiza a logo da organização.
+  
+  Este endpoint aceita uma imagem como arquivo multipart/form-data.
+  
+  Body parameters:
+  - logo: Arquivo de imagem (PNG, JPG, WEBP, etc.)
+  
+  Permissão necessária: organization.update
+  
+  Retorna:
+  - url: URL pública da nova logo no S3
+  
+  Observações:
+  - A logo é salva no S3 com URL pública
+  - O arquivo é salvo no path: organizations/{organizationId}/logo-{randomId}.{ext}
+  - Aceita formatos: JPEG, PNG, WEBP, GIF, HEIC, HEIF, AVIF
+}

@@ -1,0 +1,62 @@
+meta {
+  name: Update Waiting List Entry
+  type: http
+  seq: 3
+}
+
+put {
+  url: {{baseUrl}}/admin/waiting-list/wl_123
+  body: json
+  auth: bearer
+}
+
+body:json {
+  {
+    "status": "contacted",
+    "priority": "high",
+    "additionalInfo": "Cliente interessado em campanhas de tecnologia. Agendado follow-up para próxima semana."
+  }
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{adminBearer}}
+}
+
+docs {
+  Atualiza uma entrada específica da waiting list.
+  
+  Parâmetros de path:
+  - id: ID único da entrada na waiting list
+  
+  Campos do body (todos opcionais):
+  - status: Novo status (pending, contacted, converted, rejected)
+  - priority: Nova prioridade (low, normal, high, urgent)
+  - additionalInfo: Informações adicionais ou observações
+  
+  Headers necessários:
+  - Authorization: Bearer token do admin
+  
+  Retorna:
+  - Dados atualizados da entrada da waiting list
+  - Confirmação das alterações realizadas
+  
+  Exemplo de resposta:
+  {
+    "id": "wl_123",
+    "contactName": "João Silva",
+    "contactEmail": "joao@empresa.com",
+    "corporateName": "ACME Comércio LTDA",
+    "status": "contacted",
+    "priority": "high",
+    "additionalInfo": "Cliente interessado em campanhas de tecnologia. Agendado follow-up para próxima semana.",
+    "updatedAt": "2024-01-15T14:30:00Z"
+  }
+  
+  Códigos de erro:
+  - 404: Entrada não encontrada
+  - 400: Dados inválidos
+}

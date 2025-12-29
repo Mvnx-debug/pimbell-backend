@@ -1,0 +1,49 @@
+meta {
+  name: 01 - Create Favorite List
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/companies/creator-favorites/lists
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{companyBearer}}
+}
+
+body:json {
+  {
+    "name": "Criadores de Lifestyle",
+    "description": "Lista com criadores focados em lifestyle e bem-estar"
+  }
+}
+
+tests {
+  test("Status should be 201", function() {
+    expect(res.getStatus()).to.equal(201);
+  });
+  
+  test("Response should have required fields", function() {
+    const data = res.getBody();
+    expect(data).to.have.property('id');
+    expect(data).to.have.property('name');
+    expect(data).to.have.property('description');
+    expect(data).to.have.property('organizationId');
+    expect(data).to.have.property('createdById');
+    expect(data).to.have.property('createdAt');
+    expect(data).to.have.property('updatedAt');
+  });
+  
+  test("Name should match request", function() {
+    const data = res.getBody();
+    expect(data.name).to.equal('Criadores de Lifestyle');
+  });
+  
+  test("Description should match request", function() {
+    const data = res.getBody();
+    expect(data.description).to.equal('Lista com criadores focados em lifestyle e bem-estar');
+  });
+}

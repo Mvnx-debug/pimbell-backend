@@ -1,0 +1,46 @@
+meta {
+  name: Payout - influencer → asaas caixa (+fees)
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/ledger/payouts
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminBearer}}
+}
+
+body:json {
+  {
+    "influencerId": "{{influencerId}}",
+    "amountCents": 50000,
+    "platformFeePercent": 5,
+    "idempotencyKey": "payout:{{$timestamp}}"
+  }
+}
+
+headers {
+  Content-Type: application/json
+}
+
+script:pre-request {
+  // Gera timestamp único para idempotency
+  bru.setVar("timestamp", Date.now());
+}
+
+docs {
+  Processa payout do influencer para conta Asaas com taxas.
+  
+  Este endpoint transfere fundos da carteira do influencer para a conta
+  Asaas, descontando as taxas da plataforma no processo.
+  
+  Campos obrigatórios:
+  - influencerId: ID do influencer
+  - amountCents: Valor bruto em centavos
+  - platformFeePercent: Percentual de taxa da plataforma
+  - idempotencyKey: Chave única para evitar duplicação
+}

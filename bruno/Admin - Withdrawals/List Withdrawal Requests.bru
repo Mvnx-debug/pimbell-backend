@@ -1,0 +1,39 @@
+meta {
+  name: List Withdrawal Requests
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/admin/withdrawals?status=requested&limit=50&offset=0
+  body: none
+  auth: bearer
+}
+
+params:query {
+  status: requested
+  limit: 50
+  offset: 0
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+docs {
+  # Listar Solicitações de Saque
+  
+  Endpoint para admins listarem solicitações de saque dos creators.
+  
+  ## Query Parameters
+  - `status` (opcional): Filtrar por status (requested, approved, rejected, processing, completed, failed)
+  - `limit` (opcional): Número de registros por página (padrão: 50)
+  - `offset` (opcional): Offset para paginação (padrão: 0)
+  
+  ## Filtros Comuns
+  - `status=requested` - Solicitações pendentes de aprovação
+  - `status=processing` - Saques sendo processados
+  - `status=completed` - Saques concluídos
+  - `status=failed` - Saques que falharam
+}
+

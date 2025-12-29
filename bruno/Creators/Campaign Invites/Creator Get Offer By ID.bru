@@ -1,0 +1,55 @@
+meta {
+  name: Creator Get Offer By ID
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/creators/campaigns/invites/offers/{{offer_id}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{creator_token}}
+}
+
+vars:pre-request {
+  offer_id: ZWh-Di6gP3VTQEY01Bd7B
+}
+
+tests {
+  test("Status should be 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+  
+  test("Response should contain offer data", function() {
+    const data = res.getBody();
+    expect(data).to.have.property('id');
+    expect(data).to.have.property('inviteId');
+    expect(data).to.have.property('version');
+    expect(data).to.have.property('proposedBy');
+    expect(data).to.have.property('price');
+    expect(data).to.have.property('status');
+    expect(data).to.have.property('createdAt');
+    expect(data).to.have.property('updatedAt');
+  });
+  
+  test("Response should contain invite data", function() {
+    const data = res.getBody();
+    expect(data).to.have.property('invite');
+    expect(data.invite).to.have.property('id');
+    expect(data.invite).to.have.property('campaignId');
+    expect(data.invite).to.have.property('status');
+  });
+  
+  test("Response should contain campaign data", function() {
+    const data = res.getBody();
+    expect(data).to.have.property('campaign');
+    expect(data.campaign).to.have.property('id');
+    expect(data.campaign).to.have.property('name');
+    expect(data.campaign).to.have.property('type');
+    expect(data.campaign).to.have.property('status');
+    expect(data.campaign).to.have.property('briefing');
+  });
+}

@@ -1,0 +1,58 @@
+meta {
+  name: Get My Deliveries
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/creator/campaign-deliverables/my-deliveries?page=1&limit=3
+  body: none
+  auth: inherit
+}
+
+params:query {
+  page: 1
+  limit: 3
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  # Get My Deliveries
+  
+  Este endpoint retorna todas as entregas (deliveries) submetidas pelo creator autenticado.
+  
+  ## Parâmetros de query opcionais:
+  - `page`: Número da página (padrão: 1)
+  - `limit`: Limite de itens por página (padrão: 10)
+  
+  ## Resposta:
+  - 200: Lista de deliveries do creator
+  - 401: Não autenticado
+  
+  ## Estrutura da resposta:
+  ```json
+  {
+    "deliveries": [
+      {
+        "id": "delivery-id",
+        "partnershipDeliverableId": "partnership-deliverable-id",
+        "assetUrl": "https://example.com/asset.jpg",
+        "description": "Descrição da entrega",
+        "notes": "Notas adicionais",
+        "status": "pending",
+        "createdAt": "2024-01-15T10:30:00Z",
+        "updatedAt": "2024-01-15T10:30:00Z"
+      }
+    ],
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "total": 25,
+      "totalPages": 3
+    }
+  }
+  ```
+}

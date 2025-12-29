@@ -1,0 +1,66 @@
+meta {
+  name: Creator - Get Agendas by Date Range
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/agenda/creator/date-range?startDate=15/02/2024 14:30
+  body: none
+  auth: bearer
+}
+
+params:query {
+  startDate: 15/02/2024 14:30
+  ~endDate: 28/02/2027 18:45:30
+  ~startDate2: 01-02-2027 14:15
+  ~endDate2: 28-02-2027 23:59:59
+  ~startDate3: 01/02/2027
+  ~endDate3: 28/02/2027
+  ~startDate4: 2027-02-01T00:00:00.000Z
+  ~endDate4: 2027-02-28T23:59:59.000Z
+}
+
+auth:bearer {
+  token: {{creatorAuthToken}}
+}
+
+tests {
+  test("Status should be 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+  
+  test("Response should be an array", function() {
+    expect(res.getBody()).to.be.an('array');
+  });
+  
+  test("All items should be within date range", function() {
+    const items = res.getBody();
+    const startDate = new Date('2027-02-01T00:00:00.000Z');
+    const endDate = new Date('2027-02-28T23:59:59.000Z');
+    
+    items.forEach(item => {
+      const itemDate = new Date(item.date);
+      expect(itemDate).to.be.at.least(startDate);
+      expect(itemDate).to.be.at.most(endDate);
+    });
+  });
+  
+  test("All items should belong to authenticated creator", function() {
+    const items = res.getBody();
+    items.forEach(item => {
+      expect(item.creatorUserId).to.be.a('string');
+    });
+  });
+  
+  test("Items should be ordered by date desc", function() {
+    const items = res.getBody();
+    if (items.length > 1) {
+      for (let i = 0; i < items.length - 1; i++) {
+        const currentDate = new Date(items[i].date);
+        const nextDate = new Date(items[i + 1].date);
+        expect(currentDate).to.be.at.least(nextDate);
+      }
+    }
+  });
+}

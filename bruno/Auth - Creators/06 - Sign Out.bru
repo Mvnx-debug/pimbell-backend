@@ -1,0 +1,38 @@
+meta {
+  name: Sign Out
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{baseUrl}}/creator/auth/sign-out
+  body: none
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{creatorBearer}}
+}
+
+docs {
+  Realiza logout da sessão atual do creator.
+  
+  Headers necessários:
+  - Authorization: Bearer token ou cookie de sessão
+  
+  Ações realizadas:
+  - Invalida a sessão atual
+  - Remove cookie de sessão
+  - Limpa cache de sessão
+  
+  Retorna:
+  - Confirmação de logout realizado
+  
+  Compatível com:
+  - Web browsers
+  - React Native/Expo apps
+}

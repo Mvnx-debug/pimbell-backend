@@ -1,0 +1,36 @@
+meta {
+  name: Activate Campaign
+  type: http
+  seq: 15
+}
+
+post {
+  url: {{baseUrl}}/companies/campaigns/{{campaignId}}/activate
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{companyBearer}}
+}
+
+headers {
+  Content-Type: application/json
+}
+
+docs {
+  Ativa uma campanha, validando funding se for campanha paga.
+  
+  Path parameters:
+  - campaignId: ID da campanha (definido na variável de ambiente)
+  
+  Validações executadas:
+  - Verifica se campanha está com dados completos
+  - Para campanhas pagas: valida se há saldo suficiente
+  - Verifica se templates de entregáveis estão definidos
+  
+  Efeitos:
+  - Muda status da campanha para "ACTIVE"
+  - Torna a campanha visível para creators
+  - Permite recebimento de propostas
+}

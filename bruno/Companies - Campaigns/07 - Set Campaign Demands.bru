@@ -1,0 +1,51 @@
+meta {
+  name: Set Campaign Deliverables
+  type: http
+  seq: 7
+}
+
+patch {
+  url: {{baseUrl}}/companies/campaigns/{{campaignId}}/deliverables
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{companyBearer}}
+}
+
+body:json {
+  {
+    "deliverables": [
+      {
+        "type": "post",
+        "platform": "instagram",
+        "notes": "Post no feed do Instagram com o produto em destaque"
+      },
+      {
+        "type": "story", 
+        "platform": "instagram",
+        "notes": "Stories mostrando o produto em uso"
+      }
+    ]
+  }
+}
+
+headers {
+  Content-Type: application/json
+}
+
+docs {
+  Define deliverables padrão da campanha que serão usados como base.
+  
+  Path parameters:
+  - campaignId: ID da campanha (definido na variável de ambiente)
+  
+  Campos obrigatórios:
+  - deliverables: Array de deliverables padrão
+    - type: Tipo do deliverable (post, reel, video, story)
+    - platform: Plataforma (instagram, tiktok)
+    - notes: Observações sobre o deliverable
+  
+  Permissão necessária: campaigns.update
+}

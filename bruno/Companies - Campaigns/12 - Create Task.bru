@@ -1,0 +1,40 @@
+meta {
+  name: Create Task
+  type: http
+  seq: 12
+}
+
+post {
+  url: {{baseUrl}}/companies/campaigns/{{campaignId}}/tasks
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{companyBearer}}
+}
+
+body:json {
+  {
+    "offerId": "{{offerId}}",
+    "offerDeliverableId": "deliverable_123"
+  }
+}
+
+headers {
+  Content-Type: application/json
+}
+
+docs {
+  Cria uma tarefa específica vinculada a um deliverable da oferta aceita.
+  
+  Path parameters:
+  - campaignId: ID da campanha (definido na variável de ambiente)
+  
+  Campos obrigatórios:
+  - offerId: ID da oferta aceita
+  - offerDeliverableId: ID do deliverable específico dentro da oferta
+  
+  Esta ação cria uma tarefa concreta que o creator deve executar baseada 
+  em um deliverable específico da oferta que foi aceita.
+}

@@ -1,0 +1,44 @@
+meta {
+  name: Submit Task (Creator)
+  type: http
+  seq: 14
+}
+
+post {
+  url: {{baseUrl}}/companies/campaigns/tasks/{{taskId}}/submit
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{companyBearer}}
+}
+
+body:json {
+  {
+    "assetUrl": "https://instagram.com/p/ABC123",
+    "notes": "Post criado conforme solicitado, incluindo todas as hashtags e menções."
+  }
+}
+
+headers {
+  Content-Type: application/json
+}
+
+docs {
+  Submete a entrega de uma tarefa pelo creator.
+  
+  Path parameters:
+  - taskId: ID da tarefa (definido na variável de ambiente)
+  
+  Campos obrigatórios:
+  - assetUrl: URL onde o conteúdo foi publicado
+  
+  Campos opcionais:
+  - notes: Observações sobre a entrega
+  
+  Efeitos:
+  - Muda status da tarefa para "SUBMITTED"
+  - Notifica a empresa para revisão
+  - Permite que a empresa aprove ou solicite alterações
+}

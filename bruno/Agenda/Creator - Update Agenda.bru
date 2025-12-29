@@ -1,0 +1,58 @@
+meta {
+  name: Creator - Update Agenda
+  type: http
+  seq: 9
+}
+
+patch {
+  url: {{baseUrl}}/agenda/creator/{{agendaId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{creatorAuthToken}}
+}
+
+body:json {
+  {
+    "name": "Updated Agenda Name",
+    "type": "MEETING",
+    "priority": "HIGH",
+    "date": "2027-02-15T14:30:00.000Z",
+    "description": "Updated description for the agenda item"
+  }
+}
+
+vars {
+  agendaId: agenda-id-here
+}
+
+tests {
+  test("Status should be 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+  
+  test("Response should have updated fields", function() {
+    const agenda = res.getBody();
+    expect(agenda.name).to.equal("Updated Agenda Name");
+    expect(agenda.type).to.equal("MEETING");
+    expect(agenda.priority).to.equal("HIGH");
+  });
+  
+  test("Response should have required fields", function() {
+    const agenda = res.getBody();
+    expect(agenda).to.have.property('id');
+    expect(agenda).to.have.property('createdAt');
+    expect(agenda).to.have.property('updatedAt');
+    expect(agenda).to.have.property('creatorUserId');
+  });
+  
+  test("UpdatedAt should be recent", function() {
+    const agenda = res.getBody();
+    const updatedAt = new Date(agenda.updatedAt);
+    const now = new Date();
+    const timeDiff = now - updatedAt;
+    expect(timeDiff).to.be.lessThan(10000); // Less than 10 seconds
+  });
+}

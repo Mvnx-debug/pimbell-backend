@@ -1,0 +1,49 @@
+meta {
+  name: Add Creator to List
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/companies/creator-favorites/lists/{{listId}}/creators
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{companyBearer}}
+}
+
+body:json {
+  {
+    "creatorProfileId": "cp_example123",
+    "notes": "Creator com boa performance em campanhas de moda"
+  }
+}
+
+tests {
+  test("Status should be 201", function() {
+    expect(res.getStatus()).to.equal(201);
+  });
+  
+  test("Response should have required fields", function() {
+    const data = res.getBody();
+    expect(data).to.have.property('id');
+    expect(data).to.have.property('listId');
+    expect(data).to.have.property('creatorProfileId');
+    expect(data).to.have.property('addedById');
+    expect(data).to.have.property('createdAt');
+    expect(data).to.have.property('updatedAt');
+  });
+  
+  test("Response should match request data", function() {
+    const data = res.getBody();
+    expect(data.creatorProfileId).to.equal('cp_example123');
+    expect(data.notes).to.equal('Creator com boa performance em campanhas de moda');
+  });
+  
+  test("List ID should match URL parameter", function() {
+    const data = res.getBody();
+    expect(data.listId).to.equal(bru.getEnvVar('listId'));
+  });
+}

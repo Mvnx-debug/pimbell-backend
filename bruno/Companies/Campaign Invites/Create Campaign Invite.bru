@@ -1,0 +1,38 @@
+meta {
+  name: Create Campaign Invite
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/companies/campaigns/invites
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "campaignId": "-527Mly2tCZi5IE8F52Ey",
+    "creatorProfileId": "-OeLW5uJURnGHS3rwqFze",
+    "message": "Mensagem do invite",
+    "campaignInviteOfferPrice": 400,
+    "offerMessage": "Mensagem da oferta",
+    "deliverableNotes": "Feed do instagram",
+    "notes": "Nota do invite 2",
+    "deliverables": [
+      {
+        "platformDeliverableTypeId": "07QEmlSF7-ZDO8lMYId7K",
+        "platform": "Instagram",
+        "notes": "Fazer um reels dançando tiktok"
+      }
+    ]
+  }
+}
+
+settings {
+  encodeUrl: true
+}

@@ -1,0 +1,82 @@
+meta {
+  name: Get My Profile
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/creators/profile
+  body: none
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{creatorBearer}}
+}
+
+tests {
+  test("Status should be 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+  
+  test("Response should have profile data", function() {
+    const data = res.getBody();
+    expect(data).to.have.property('id');
+    expect(data).to.have.property('userId');
+    expect(data).to.have.property('displayName');
+    expect(data).to.have.property('isVerified');
+    expect(data).to.have.property('isActive');
+    expect(data).to.have.property('createdAt');
+    expect(data).to.have.property('updatedAt');
+  });
+  
+  test("Response should have categories array", function() {
+    const data = res.getBody();
+    expect(data).to.have.property('categories');
+    expect(data.categories).to.be.an('array');
+  });
+  
+  test("Optional fields should be present", function() {
+    const data = res.getBody();
+    expect(data).to.have.property('bio');
+    expect(data).to.have.property('profilePicture');
+  });
+}
+
+docs {
+  Obtém o perfil completo do creator autenticado.
+  
+  Headers necessários:
+  - Authorization: Bearer token do creator
+  
+  Retorna:
+  - Dados completos do perfil do creator
+  - Lista de categorias associadas
+  - Informações de verificação e status
+  
+  Exemplo de resposta:
+  {
+    "id": "creator-profile-123",
+    "userId": "creator-user-456", 
+    "displayName": "João Creator",
+    "bio": "Criador de conteúdo focado em tecnologia",
+    "profilePicture": "https://example.com/avatar.jpg",
+    "birthDate": "1995-03-15",
+    "city": "São Paulo",
+    "state": "SP",
+    "gender": "male",
+    "isVerified": true,
+    "isActive": true,
+    "categories": ["technology", "lifestyle"],
+    "createdAt": "2024-01-15T10:30:00Z",
+    "updatedAt": "2024-01-15T10:30:00Z"
+  }
+  
+  Códigos de erro:
+  - 401: Token de autenticação inválido
+  - 404: Perfil não encontrado para o creator
+}

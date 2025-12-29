@@ -1,0 +1,56 @@
+meta {
+  name: List Company Campaign Invites
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/companies/campaigns/invites/list?page=1&limit=10&search=
+  body: none
+  auth: bearer
+}
+
+params:query {
+  page: 1
+  limit: 10
+  search: 
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{companyToken}}
+}
+
+tests {
+  test("Status should be 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+  
+  test("Response should have data array", function() {
+    const body = res.getBody();
+    expect(body).to.have.property('data');
+    expect(body.data).to.be.an('array');
+  });
+  
+  test("Response should have pagination info", function() {
+    const body = res.getBody();
+    expect(body).to.have.property('total');
+    expect(body).to.have.property('page');
+    expect(body).to.have.property('limit');
+    expect(body).to.have.property('totalPages');
+  });
+  
+  test("Each invite should have required fields", function() {
+    const body = res.getBody();
+    if (body.data.length > 0) {
+      const invite = body.data[0];
+      expect(invite).to.have.property('id');
+      expect(invite).to.have.property('status');
+      expect(invite).to.have.property('campaignName');
+      expect(invite).to.have.property('creatorDisplayName');
+    }
+  });
+}

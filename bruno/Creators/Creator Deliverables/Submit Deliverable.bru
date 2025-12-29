@@ -1,0 +1,52 @@
+meta {
+  name: Submit Deliverable
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/creator/campaign-deliverables/submit
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "partnershipDeliverableId": "W1Gs2-kM9_Ke6SRIZgCzF",
+    "postUrl": "https://example.com/my-deliverable-asset.jpg",
+    "description": "Descrição detalhada do deliverable submetido pelo creator",
+    "notes": "Notas adicionais sobre a entrega (opcional)"
+  }
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  # Submit Deliverable
+  
+  Este endpoint permite que um creator submeta um deliverable para uma partnership da qual participa.
+  
+  ## Validações:
+  - O deliverable deve existir no sistema
+  - O creator deve ser proprietário da partnership
+  - A partnership deve estar ativa
+  - O deliverable não pode já estar completo
+  - Não pode haver entregas pendentes para o mesmo deliverable
+  
+  ## Campos obrigatórios:
+  - `partnershipDeliverableId`: ID do deliverable da partnership
+  - `assetUrl`: URL do asset/arquivo do deliverable
+  - `description`: Descrição da entrega (mínimo 10 caracteres)
+  
+  ## Campos opcionais:
+  - `notes`: Notas adicionais (máximo 500 caracteres)
+  
+  ## Respostas:
+  - 201: Deliverable submetido com sucesso
+  - 400: Dados inválidos ou deliverable já completo
+  - 401: Não autenticado
+  - 403: Sem permissão (não é proprietário da partnership)
+  - 404: Deliverable não encontrado
+}

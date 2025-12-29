@@ -1,0 +1,34 @@
+meta {
+  name: Sign Out
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/company/auth/sign-out
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{companyBearer}}
+}
+
+headers {
+  Content-Type: application/json
+}
+
+docs {
+  Realiza logout da sessão atual da empresa.
+  
+  Headers necessários:
+  - Authorization: Bearer token ou cookie de sessão
+  
+  Ações realizadas:
+  - Invalida a sessão atual
+  - Remove cookie de sessão
+  - Limpa cache de sessão
+  
+  Retorna:
+  - Confirmação de logout realizado
+}

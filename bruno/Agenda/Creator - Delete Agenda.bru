@@ -1,0 +1,35 @@
+meta {
+  name: Creator - Delete Agenda
+  type: http
+  seq: 11
+}
+
+delete {
+  url: {{baseUrl}}/agenda/creator/{{agendaId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{creatorAuthToken}}
+}
+
+vars {
+  agendaId: agenda-id-here
+}
+
+tests {
+  test("Status should be 200 or 204", function() {
+    const status = res.getStatus();
+    expect([200, 204]).to.include(status);
+  });
+  
+  test("Response should confirm deletion", function() {
+    const status = res.getStatus();
+    if (status === 200) {
+      const body = res.getBody();
+      expect(body).to.have.property('message');
+      expect(body.message).to.include('deleted');
+    }
+  });
+}

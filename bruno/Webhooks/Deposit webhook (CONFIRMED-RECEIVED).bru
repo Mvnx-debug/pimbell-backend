@@ -1,0 +1,81 @@
+meta {
+  name: Deposit webhook (CONFIRMED/RECEIVED)
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/asaas/webhook
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "companyId": "{{companyId}}",
+    "asaasId": "dep_{{$timestamp}}",
+    "kind": "deposit",
+    "grossCents": 100000,
+    "asaasFeeCents": 1500,
+    "status": "CONFIRMED",
+    "receivedAt": "2025-01-01T12:00:00Z",
+    "raw": {
+      "note": "test deposit"
+    }
+  }
+}
+
+headers {
+  Content-Type: application/json
+  x-asaas-signature: {{$asaasSignature}}
+}
+
+script:pre-request {
+  // Gera timestamp único para o asaasId
+  const timestamp = Date.now();
+  bru.setVar("timestamp", timestamp);
+  
+  // Gera signature HMAC-SHA256 para validação do webhook
+  const body = JSON.stringify({
+    "companyId": bru.getEnvVar("companyId"),
+    "asaasId": `dep_${timestamp}`,
+    "kind": "deposit",
+    "grossCents": 100000,
+    "asaasFeeCents": 1500,
+    "status": "CONFIRMED",
+    "receivedAt": "2025-01-01T12:00:00Z",
+    "raw": {
+      "note": "test deposit"
+    }
+  });
+  
+  const secret = bru.getEnvVar("asaasWebhookSecret");
+  if (secret) {
+    const crypto = require('crypto');
+    const signature = crypto.createHmac('sha256', secret).update(body).digest('hex');
+    bru.setVar("asaasSignature", signature);
+  } else {
+    console.warn('asaasWebhookSecret not set in environment');
+    bru.setVar("asaasSignature", "");
+  }
+}
+
+docs {
+  Simula um webhook do Asaas para notificação de depósito confirmado.
+  
+  Este endpoint é chamado pelo Asaas quando um pagamento é confirmado/recebido.
+  A requisição inclui uma assinatura HMAC-SHA256 no header para validação.
+  
+  Campos do payload:
+  - companyId: ID da empresa no sistema
+  - asaasId: ID único do Asaas para este depósito
+  - kind: Tipo de operação (deposit, payout, etc.)
+  - grossCents: Valor bruto em centavos
+  - asaasFeeCents: Taxa do Asaas em centavos
+  - status: Status do pagamento (CONFIRMED, RECEIVED, etc.)
+  - receivedAt: Data/hora de recebimento
+  - raw: Dados adicionais do webhook
+  
+  Headers:
+  - x-asaas-signature: Assinatura HMAC-SHA256 do payload
+}

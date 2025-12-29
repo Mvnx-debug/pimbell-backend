@@ -1,0 +1,39 @@
+meta {
+  name: Update Campaign Purchase
+  type: http
+  seq: 5
+}
+
+patch {
+  url: {{baseUrl}}/companies/campaigns/{{campaignId}}/purchase
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{companyBearer}}
+}
+
+body:json {
+  {
+    "requiresPurchase": true,
+    "productValue": "299.99"
+  }
+}
+
+headers {
+  Content-Type: application/json
+}
+
+docs {
+  Atualiza configurações de compra/permuta da campanha.
+  
+  Path parameters:
+  - campaignId: ID da campanha (definido na variável de ambiente)
+  
+  Campos atualizáveis:
+  - requiresPurchase: Se obriga compra do produto
+  - productValue: Valor do produto (obrigatório se requiresPurchase for true)
+  
+  Permissão necessária: campaigns.update
+}

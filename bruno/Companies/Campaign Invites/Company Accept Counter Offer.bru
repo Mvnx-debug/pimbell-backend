@@ -1,0 +1,48 @@
+meta {
+  name: Company Accept Counter Offer
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{baseUrl}}/companies/campaigns/invites/offers/:offerId/accept
+  body: none
+  auth: bearer
+}
+
+params:path {
+  offerId: {{offer_id}}
+}
+
+auth:bearer {
+  token: {{company_token}}
+}
+
+vars:pre-request {
+  offer_id: DZdsbSoggk5Fl5l0i4eWp
+}
+
+tests {
+  test("Status should be 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+  
+  test("Should return success message", function() {
+    const responseJson = res.getBody();
+    expect(responseJson.message).to.equal("Oferta aceita com sucesso");
+  });
+  
+  test("Should return accepted offer data", function() {
+    const responseJson = res.getBody();
+    expect(responseJson.acceptedOffer).to.be.an('object');
+    expect(responseJson.acceptedOffer.id).to.be.a('string');
+    expect(responseJson.acceptedOffer.status).to.equal('accepted');
+  });
+  
+  test("Should return invite data with accepted status", function() {
+    const responseJson = res.getBody();
+    expect(responseJson.invite).to.be.an('object');
+    expect(responseJson.invite.id).to.be.a('string');
+    expect(responseJson.invite.status).to.equal('accepted');
+  });
+}

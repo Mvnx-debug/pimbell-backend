@@ -1,0 +1,38 @@
+meta {
+  name: Create customer (Asaas)
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/payments/customers
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminBearer}}
+}
+
+body:json {
+  {
+    "name": "Empresa Exemplo",
+    "email": "contato@empresa.com",
+    "cpfCnpj": "12345678000199",
+    "phone": "11999999999"
+  }
+}
+
+headers {
+  Content-Type: application/json
+}
+
+docs {
+  Cria um novo customer no Asaas para posterior criação de pagamentos.
+  
+  Campos obrigatórios:
+  - name: Nome da empresa/pessoa
+  - email: Email do customer
+  - cpfCnpj: CPF ou CNPJ válido
+  - phone: Telefone de contato
+}

@@ -1,0 +1,46 @@
+meta {
+  name: Allocation - company → campaign
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/ledger/allocations
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminBearer}}
+}
+
+body:json {
+  {
+    "companyId": "{{companyId}}",
+    "campaignId": "{{campaignId}}",
+    "amountCents": 100000,
+    "idempotencyKey": "alloc:{{$timestamp}}"
+  }
+}
+
+headers {
+  Content-Type: application/json
+}
+
+script:pre-request {
+  // Gera timestamp único para idempotency
+  bru.setVar("timestamp", Date.now());
+}
+
+docs {
+  Aloca fundos da carteira da empresa para uma campanha específica.
+  
+  Este endpoint transfere recursos do saldo da empresa para o budget da campanha,
+  permitindo que a campanha tenha fundos disponíveis para operações.
+  
+  Campos obrigatórios:
+  - companyId: ID da empresa que está alocando os fundos
+  - campaignId: ID da campanha que receberá os fundos
+  - amountCents: Valor em centavos a ser alocado
+  - idempotencyKey: Chave única para evitar duplicação
+}

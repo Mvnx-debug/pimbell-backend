@@ -1,0 +1,19 @@
+meta {
+  name: Creator - Remove Agenda
+  type: http
+  seq: 7
+}
+
+delete {
+  url: {{baseUrl}}/agenda/creator/{{agenda_id}}
+  body: none
+  auth: inherit
+}
+
+vars:pre-request {
+  agenda_id: VNCaIUPW7SNvK2Okfnx4g
+}
+
+settings {
+  encodeUrl: true
+}

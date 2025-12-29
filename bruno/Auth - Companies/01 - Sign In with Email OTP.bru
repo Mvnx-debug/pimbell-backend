@@ -1,0 +1,36 @@
+meta {
+  name: Sign In with Email OTP
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/company/auth/sign-in/email-otp
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "email": "thiagodealmeida1123@gmail.com",
+    "otp": "640541"
+  }
+}
+
+docs {
+  Inicia o processo de login com OTP por email para empresas.
+  
+  Campos obrigatórios:
+  - email: Email da empresa cadastrada
+  - callbackURL: URL para redirecionamento após autenticação
+  
+  Retorna:
+  - Envia OTP por email
+  - Token temporário para verificação
+  
+  Nota: Empresas não podem se registrar via OTP (disableSignUp: true)
+}

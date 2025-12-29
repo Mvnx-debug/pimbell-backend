@@ -1,0 +1,47 @@
+meta {
+  name: Update Agenda
+  type: http
+  seq: 4
+}
+
+patch {
+  url: {{baseUrl}}/agenda/{{agendaId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{authToken}}
+}
+
+vars {
+  agendaId: agenda-id-here
+}
+
+body:json {
+  {
+    "name": "Reunião atualizada",
+    "priority": "medium",
+    "date": "2024-02-16T15:00:00.000Z"
+  }
+}
+
+tests {
+  test("Status should be 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+  
+  test("Response should have updated fields", function() {
+    const agenda = res.getBody();
+    expect(agenda.name).to.equal("Reunião atualizada");
+    expect(agenda.priority).to.equal("medium");
+  });
+  
+  test("UpdatedAt should be recent", function() {
+    const agenda = res.getBody();
+    const updatedAt = new Date(agenda.updatedAt);
+    const now = new Date();
+    const diffInMinutes = (now - updatedAt) / (1000 * 60);
+    expect(diffInMinutes).to.be.lessThan(5);
+  });
+}

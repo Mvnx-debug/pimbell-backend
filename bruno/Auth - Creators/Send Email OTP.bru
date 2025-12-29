@@ -1,0 +1,22 @@
+meta {
+  name: Send Email OTP
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/creator/auth/email-otp/send-verification-otp
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "email": "madyson.fisher@yahoo.com",
+    "type": "sign-in"
+  }
+}
+
+settings {
+  encodeUrl: true
+}

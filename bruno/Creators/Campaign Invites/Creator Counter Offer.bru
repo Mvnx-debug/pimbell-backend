@@ -1,0 +1,55 @@
+meta {
+  name: Creator Counter Offer
+  type: http
+  seq: 1
+}
+
+put {
+  url: {{baseUrl}}/creators/campaigns/invites/offers/zSZAJ01zfmYDbdXOai9KF/counter
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{creator_token}}
+}
+
+body:json {
+  {
+    "price": "5500.00",
+    "message": "Esta é minha contra contra contra proposta baseada na complexidade do projeto e minha experiência na área."
+  }
+}
+
+vars:pre-request {
+  : 
+}
+
+tests {
+  test("Status should be 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+  
+  test("Should return success message", function() {
+    expect(res.getBody().message).to.equal("Counter offer created successfully");
+  });
+  
+  test("Should return counter offer data", function() {
+    const body = res.getBody();
+    expect(body.counterOffer).to.be.an('object');
+    expect(body.counterOffer.id).to.be.a('string');
+    expect(body.counterOffer.proposedBy).to.equal('creator');
+    expect(body.counterOffer.price).to.be.a('string');
+    expect(body.counterOffer.status).to.equal('pending');
+    expect(body.counterOffer.version).to.be.a('number');
+    expect(body.counterOffer.createdAt).to.be.a('string');
+    expect(body.counterOffer.updatedAt).to.be.a('string');
+  });
+  
+  test("Should return original offer data with canceled status", function() {
+    const body = res.getBody();
+    expect(body.originalOffer).to.be.an('object');
+    expect(body.originalOffer.id).to.be.a('string');
+    expect(body.originalOffer.status).to.equal('canceled');
+  });
+}

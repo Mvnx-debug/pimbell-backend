@@ -1,0 +1,55 @@
+meta {
+  name: Company Counter Offer
+  type: http
+  seq: 1
+}
+
+put {
+  url: {{baseUrl}}/companies/campaigns/invites/offers/8LZ-wHY_z3cxnbOp59YM3/counter
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{company_token}}
+}
+
+body:json {
+  {
+    "price": "4500.00",
+    "message": "Esta é nossa contraproposta baseada no orçamento disponível para esta campanha."
+  }
+}
+
+vars:pre-request {
+  : 
+}
+
+tests {
+  test("Status should be 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+  
+  test("Should return success message", function() {
+    expect(res.getBody().message).to.equal("Contraproposta criada com sucesso");
+  });
+  
+  test("Should return counter offer data", function() {
+    const body = res.getBody();
+    expect(body.counterOffer).to.be.an('object');
+    expect(body.counterOffer.id).to.be.a('string');
+    expect(body.counterOffer.proposedBy).to.equal('company');
+    expect(body.counterOffer.price).to.be.a('string');
+    expect(body.counterOffer.status).to.equal('negotiating');
+    expect(body.counterOffer.version).to.be.a('number');
+    expect(body.counterOffer.createdAt).to.be.a('string');
+    expect(body.counterOffer.updatedAt).to.be.a('string');
+  });
+  
+  test("Should return original offer data with canceled status", function() {
+    const body = res.getBody();
+    expect(body.originalOffer).to.be.an('object');
+    expect(body.originalOffer.id).to.be.a('string');
+    expect(body.originalOffer.status).to.equal('canceled');
+  });
+}

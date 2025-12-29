@@ -1,0 +1,23 @@
+meta {
+  name: Create Favorite List
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/companies/creator-favorites/lists
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "name": "Nome da lista 2",
+    "description": "descrição boba",
+    "icon": "icon_svg"
+  }
+}
+
+settings {
+  encodeUrl: true
+}

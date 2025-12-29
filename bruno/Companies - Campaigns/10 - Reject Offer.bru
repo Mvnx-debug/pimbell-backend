@@ -1,0 +1,40 @@
+meta {
+  name: Reject Offer
+  type: http
+  seq: 10
+}
+
+post {
+  url: {{baseUrl}}/companies/campaigns/offers/{{offerId}}/reject
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{companyBearer}}
+}
+
+body:json {
+  {
+    "message": "Obrigado pelo interesse, mas não poderemos aceitar sua proposta desta vez."
+  }
+}
+
+headers {
+  Content-Type: application/json
+}
+
+docs {
+  Rejeita uma oferta de creator.
+  
+  Path parameters:
+  - offerId: ID da oferta (definido na variável de ambiente)
+  
+  Campos opcionais:
+  - message: Mensagem explicando a rejeição
+  
+  Efeitos:
+  - Muda status da oferta para "REJECTED"
+  - Notifica o creator sobre a rejeição
+  - Não afeta o escrow da campanha
+}

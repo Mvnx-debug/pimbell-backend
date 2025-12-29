@@ -1,0 +1,39 @@
+meta {
+  name: Update Campaign Basic
+  type: http
+  seq: 4
+}
+
+patch {
+  url: {{baseUrl}}/companies/campaigns/{{campaignId}}/basic
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{companyBearer}}
+}
+
+body:json {
+  {
+    "name": "Campanha Verão 2024 - Atualizada",
+    "briefing": "Campanha atualizada para divulgação de produtos de verão com foco em jovens de 18-35 anos"
+  }
+}
+
+headers {
+  Content-Type: application/json
+}
+
+docs {
+  Atualiza campos básicos de uma campanha existente.
+  
+  Path parameters:
+  - campaignId: ID da campanha (definido na variável de ambiente)
+  
+  Campos atualizáveis:
+  - name: Nome da campanha
+  - briefing: Descrição da campanha
+  
+  Permissão necessária: campaigns.update
+}

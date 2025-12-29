@@ -1,0 +1,38 @@
+meta {
+  name: Withdraw - Request Withdrawal
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/creators/wallet/withdraw
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{creatorToken}}
+}
+
+docs {
+  # Solicitar Saque
+  
+  Endpoint para o creator solicitar o saque do saldo total disponível via PIX.
+  
+  ## Validações
+  - Saldo mínimo de R$ 10,00
+  - Chave PIX cadastrada (CPF ou CNPJ)
+  - Saldo suficiente para cobrir taxa da Asaas (R$ 3,67)
+  
+  ## Fluxo
+  1. Valida saldo disponível
+  2. Busca chave PIX do creator
+  3. Cria registro de saque
+  4. Solicita transferência na Asaas
+  5. Registra payout no ledger
+  6. Retorna dados do saque
+  
+  ## Taxa
+  A taxa de R$ 3,67 da Asaas é descontada do valor disponível do creator.
+}
+

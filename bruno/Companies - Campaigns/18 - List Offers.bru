@@ -1,0 +1,36 @@
+meta {
+  name: List Campaign Offers
+  type: http
+  seq: 18
+}
+
+get {
+  url: {{baseUrl}}/companies/campaigns/{{campaignId}}/offers
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{companyBearer}}
+}
+
+headers {
+  Content-Type: application/json
+}
+
+docs {
+  Lista todas as ofertas da campanha (enviadas e recebidas).
+  
+  Path parameters:
+  - campaignId: ID da campanha (definido na variável de ambiente)
+  
+  Retorna array de ofertas com:
+  - id: ID da oferta
+  - creatorId: ID do creator
+  - creatorName: Nome do creator
+  - status: Status da oferta (PENDING, ACCEPTED, REJECTED, etc.)
+  - totalValue: Valor total da oferta
+  - tasksCount: Número de tasks na oferta
+  - createdAt: Data de criação
+  - message: Mensagem da oferta
+}

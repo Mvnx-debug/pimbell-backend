@@ -1,0 +1,45 @@
+meta {
+  name: Hold - campaign principal → escrow
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/ledger/holds
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminBearer}}
+}
+
+body:json {
+  {
+    "campaignId": "{{campaignId}}",
+    "amountCents": 50000,
+    "idempotencyKey": "hold:{{$timestamp}}"
+  }
+}
+
+headers {
+  Content-Type: application/json
+}
+
+script:pre-request {
+  // Gera timestamp único para idempotency
+  bru.setVar("timestamp", Date.now());
+}
+
+docs {
+  Coloca fundos da campanha em escrow (retenção).
+  
+  Este endpoint move recursos da carteira principal da campanha para uma
+  carteira de escrow, garantindo que os fundos fiquem retidos até a
+  liberação posterior.
+  
+  Campos obrigatórios:
+  - campaignId: ID da campanha
+  - amountCents: Valor em centavos a ser retido
+  - idempotencyKey: Chave única para evitar duplicação
+}

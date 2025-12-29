@@ -1,0 +1,155 @@
+meta {
+  name: List Creators by Invite Status
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{baseUrl}}/campaigns/{{campaignId}}/partnerships/creators-by-invite-status?page=1&limit=10&search=&inviteStatus=
+  body: none
+  auth: bearer
+}
+
+params:query {
+  page: 1
+  limit: 10
+  search: 
+  inviteStatus: 
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{companyToken}}
+}
+
+vars {
+  campaignId: camp_abc123def456
+}
+
+tests {
+  test("Status should be 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+  
+  test("Response should have campaign, creators and pagination", function() {
+    expect(res.getBody()).to.have.property('campaign');
+    expect(res.getBody()).to.have.property('creators');
+    expect(res.getBody()).to.have.property('pagination');
+  });
+  
+  test("Campaign should have required fields", function() {
+    const campaign = res.getBody().campaign;
+    expect(campaign).to.have.property('id');
+    expect(campaign).to.have.property('name');
+    expect(campaign).to.have.property('type');
+    expect(campaign).to.have.property('status');
+    expect(campaign).to.have.property('briefing');
+    expect(campaign).to.have.property('createdAt');
+    expect(campaign).to.have.property('updatedAt');
+  });
+  
+  test("Pagination should have correct structure", function() {
+    const pagination = res.getBody().pagination;
+    expect(pagination).to.have.property('page');
+    expect(pagination).to.have.property('limit');
+    expect(pagination).to.have.property('total');
+    expect(pagination).to.have.property('pages');
+  });
+  
+  test("Each creator should have required fields", function() {
+    const creators = res.getBody().creators;
+    if (creators && creators.length > 0) {
+      const creator = creators[0];
+      expect(creator).to.have.property('id');
+      expect(creator).to.have.property('displayName');
+      expect(creator).to.have.property('isVerified');
+      expect(creator).to.have.property('inviteId');
+      expect(creator).to.have.property('inviteStatus');
+    }
+  });
+  
+  test("Invite status should be valid", function() {
+    const creators = res.getBody().creators;
+    const validStatuses = ['pending', 'sent', 'viewed', 'accepted', 'rejected', 'expired'];
+    if (creators && creators.length > 0) {
+      creators.forEach(creator => {
+        expect(validStatuses).to.include(creator.inviteStatus);
+      });
+    }
+  });
+  
+  test("Campaign type should be valid", function() {
+    const campaign = res.getBody().campaign;
+    const validTypes = ['barter', 'paid', 'hybrid'];
+    expect(validTypes).to.include(campaign.type);
+  });
+  
+  test("Campaign status should be valid", function() {
+    const campaign = res.getBody().campaign;
+    const validStatuses = ['draft', 'pending', 'active', 'in_progress', 'completed', 'cancelled'];
+    expect(validStatuses).to.include(campaign.status);
+  });
+}
+
+docs {
+  # List Creators by Invite Status
+  
+  Este endpoint retorna uma lista paginada de creator profiles de uma campanha específica baseada no status do campaignInvite.
+  
+  ## Parâmetros de Query
+  
+  - `page` (opcional): Número da página (padrão: 1)
+  - `limit` (opcional): Número de itens por página (padrão: 10, máximo: 100)
+  - `search` (opcional): Termo de busca para filtrar por nome do criador
+  - `inviteStatus` (opcional): Filtrar por status do convite
+    - Valores válidos: `pending`, `sent`, `viewed`, `accepted`, `rejected`, `expired`
+  
+  ## Variáveis
+  
+  - `campaignId`: ID da campanha (exemplo: camp_abc123def456)
+  
+  ## Exemplos de Uso
+  
+  ### Listar todos os creators (sem filtro de status)
+  ```
+  GET /campaigns/{campaignId}/partnerships/creators-by-invite-status
+  ```
+  
+  ### Filtrar apenas creators com convites aceitos
+  ```
+  GET /campaigns/{campaignId}/partnerships/creators-by-invite-status?inviteStatus=accepted
+  ```
+  
+  ### Buscar creators por nome com status pendente
+  ```
+  GET /campaigns/{campaignId}/partnerships/creators-by-invite-status?search=João&inviteStatus=pending
+  ```
+  
+  ## Resposta
+  
+  ```json
+  {
+    "data": [
+      {
+        "id": "creator_123",
+        "name": "João Silva",
+        "username": "joaosilva",
+        "profilePicture": "https://example.com/avatar.jpg",
+        "inviteStatus": "accepted",
+        "sentAt": "2024-01-15T10:30:00Z",
+        "viewedAt": "2024-01-15T11:00:00Z",
+        "respondedAt": "2024-01-15T12:00:00Z"
+      }
+    ],
+    "pagination": {
+      "total": 25,
+      "page": 1,
+      "limit": 10,
+      "totalPages": 3
+    }
+  }
+  ```
+}

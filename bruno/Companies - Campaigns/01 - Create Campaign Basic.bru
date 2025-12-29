@@ -1,0 +1,51 @@
+meta {
+  name: Create Campaign Basic
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/companies/campaigns/basic
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{companyBearer}}
+}
+
+body:json {
+  {
+    "name": "Campanha Verão 2024",
+    "type": "BARTER",
+    "briefing": "Campanha para divulgação de produtos de verão com foco em jovens de 18-35 anos",
+    "requiresPurchase": false,
+    "coverImage": "https://example.com/cover.jpg",
+    "demands": [
+      {
+        "name": "Post no Instagram",
+        "description": "Criar 1 post no feed do Instagram com o produto em destaque"
+      }
+    ]
+  }
+}
+
+headers {
+  Content-Type: application/json
+}
+
+docs {
+  Cria uma campanha com campos básicos (primeiro passo).
+  
+  Campos obrigatórios:
+  - name: Nome da campanha
+  - type: Tipo da campanha (PAID, BARTER, HYBRID)
+  - briefing: Descrição detalhada da campanha
+  - demands: Array de demandas que o creator deve entregar
+  
+  Campos condicionais:
+  - requiresPurchase: Para tipo BARTER ou HYBRID
+  - productValue: Obrigatório se requiresPurchase for true
+  
+  Permissão necessária: campaigns.create
+}

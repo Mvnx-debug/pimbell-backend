@@ -1,0 +1,102 @@
+meta {
+  name: Add to Waiting List
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/companies/waiting-list
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "contactName": "João Silva",
+    "contactEmail": "joao.silva@empresa.com",
+    "contactPhone": "11999998888",
+    "contactJobTitle": "Diretor de Marketing",
+    "corporateName": "ACME Comércio LTDA",
+    "fantasyName": "Acme Store",
+    "taxId": "11222333000181",
+    "companySize": "medium",
+    "industry": "Tecnologia",
+    "website": "https://www.acme.com",
+    "additionalInfo": "Interessados em campanhas de influenciadores para produtos tech",
+    "source": "website",
+    "utmSource": "google",
+    "utmMedium": "cpc",
+    "utmCampaign": "brand-awareness"
+  }
+}
+
+headers {
+  Content-Type: application/json
+}
+
+docs {
+  Adiciona uma empresa à lista de espera da plataforma Pimbell.
+  
+  Este é um endpoint público que não requer autenticação, permitindo que empresas
+  interessadas se cadastrem na waiting list para acesso futuro à plataforma.
+  
+  Campos obrigatórios:
+  - contactName: Nome do responsável pela empresa
+  - contactEmail: E-mail de contato (deve ser único)
+  - corporateName: Razão social da empresa
+  
+  Campos opcionais:
+  - contactPhone: Telefone de contato
+  - contactJobTitle: Cargo do responsável
+  - fantasyName: Nome fantasia da empresa
+  - taxId: CNPJ da empresa (apenas números)
+  - companySize: Tamanho da empresa (small, medium, large)
+  - industry: Setor/indústria da empresa
+  - website: Website da empresa (deve ser URL válida)
+  - additionalInfo: Informações adicionais sobre interesse
+  - source: Fonte de captação do lead
+  - utmSource: UTM Source para tracking
+  - utmMedium: UTM Medium para tracking
+  - utmCampaign: UTM Campaign para tracking
+  
+  Retorna:
+  - Dados completos da entrada criada na waiting list
+  - Status inicial "pending" e prioridade "normal"
+  - Timestamps de criação e atualização
+  
+  Exemplo de resposta:
+  {
+    "id": "wl_123456789",
+    "contactName": "João Silva",
+    "contactEmail": "joao.silva@empresa.com",
+    "contactPhone": "11999998888",
+    "contactJobTitle": "Diretor de Marketing",
+    "corporateName": "ACME Comércio LTDA",
+    "fantasyName": "Acme Store",
+    "taxId": "11222333000181",
+    "companySize": "medium",
+    "industry": "Tecnologia",
+    "website": "https://www.acme.com",
+    "additionalInfo": "Interessados em campanhas de influenciadores para produtos tech",
+    "status": "pending",
+    "priority": "normal",
+    "isNotified": false,
+    "source": "website",
+    "utmSource": "google",
+    "utmMedium": "cpc",
+    "utmCampaign": "brand-awareness",
+    "createdAt": "2024-01-15T10:00:00Z",
+    "updatedAt": "2024-01-15T10:00:00Z"
+  }
+  
+  Códigos de erro:
+  - 409: E-mail já está cadastrado na lista de espera
+  - 400: Dados inválidos (validação falhou)
+  
+  Observações:
+  - Endpoint público, não requer autenticação
+  - E-mail deve ser único na waiting list
+  - Dados são validados conforme regras do DTO
+  - Empresa é criada com status "pending" por padrão
+  - Sistema pode enviar notificações automáticas para admins
+}

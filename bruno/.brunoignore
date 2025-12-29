@@ -1,0 +1,31 @@
+# Bruno ignore file
+# Add files/folders that you want Bruno to ignore
+
+# Node modules
+node_modules/
+
+# Environment files with sensitive data
+*.env
+*.env.local
+*.env.production
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+*.tmp
+*.temp
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Bruno generated files
+.bruno/

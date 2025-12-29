@@ -1,0 +1,101 @@
+meta {
+  name: Get Creator Partnerships
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/creators/campaigns/partnerships?type=paid&status=active&page=1&limit=10
+  body: none
+  auth: bearer
+}
+
+params:query {
+  type: paid
+  status: active
+  page: 1
+  limit: 10
+  ~type: 
+  ~status: 
+  ~page: 
+  ~limit: 
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{creatorBearer}}
+}
+
+vars:pre-request {
+  type: paid
+  status: active
+  page: 1
+  limit: 10
+}
+
+docs {
+  Obtém campanhas onde o creator possui convite aceito e parceria ativa.
+  
+  Este endpoint retorna apenas campanhas onde o creator tem um convite com status 'accepted' 
+  e possui uma parceria (partnership) estabelecida com a empresa.
+  
+  Headers necessários:
+  - Authorization: Bearer token do creator
+  
+  Query Parameters (opcionais):
+  - type: Tipo da campanha (barter, paid, hybrid)
+  - status: Status da campanha (pending, active, in_progress, completed)
+  - page: Número da página (padrão: 1)
+  - limit: Número de itens por página (padrão: 10, máximo: 100)
+  
+  Tipos válidos:
+  - barter: Campanha de permuta
+  - paid: Campanha paga
+  - hybrid: Campanha híbrida
+  
+  Status válidos:
+  - pending: Pendente
+  - active: Ativa
+  - in_progress: Em progresso
+  - completed: Concluída
+  
+  Filtros aplicados automaticamente:
+  - Exclui campanhas com status 'draft' ou 'cancelled'
+  - Inclui apenas campanhas ativas (isActive = true)
+  - Filtra apenas convites com status 'accepted'
+  - Inclui apenas campanhas com parceria estabelecida
+  
+  Retorna:
+  - Lista de campanhas com parcerias paginada
+  - Informações detalhadas de cada campanha
+  - Dados da parceria (ID, status, valor acordado)
+  - Dados de paginação (página atual, total, etc.)
+  
+  Exemplo de resposta:
+  {
+    "data": [
+      {
+        "id": "campaign-id",
+        "name": "Nome da Campanha",
+        "type": "paid",
+        "status": "active",
+        "briefing": "Descrição da campanha...",
+        "coverImage": "https://...",
+        "periodEnd": "2024-12-31T23:59:59.000Z",
+        "baseCreatorPayout": "500.00",
+        "partnershipId": "partnership-id",
+        "partnershipStatus": "active",
+        "agreedPrice": "750.00"
+      }
+    ],
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "total": 5,
+      "pages": 1
+    }
+  }
+}

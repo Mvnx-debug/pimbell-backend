@@ -1,0 +1,33 @@
+{
+  "name": "pimbell-backend",
+  "version": "1.0.0",
+  "description": "Backend API com Bun, Elysia e Better Auth",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "bun run --watch index.ts",
+    "start": "bun run index.ts",
+    "db:generate": "drizzle-kit generate",
+    "db:push": "drizzle-kit push",
+    "db:studio": "drizzle-kit studio"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@types/node": "^25.0.3",
+    "@types/pg": "^8.16.0",
+    "drizzle-kit": "^0.31.8",
+    "typescript": "^1.4.19"
+  },
+  "dependencies": {
+    "@elysiajs/cors": "^1.4.1",
+    "@elysiajs/swagger": "^1.0.0",
+    "bcryptjs": "^3.0.3",
+    "better-auth": "^1.4.9",
+    "better-sqlite3": "^12.5.0",
+    "drizzle-orm": "^0.45.1",
+    "elysia": "^1.4.19",
+    "install": "^0.13.0",
+    "nanoid": "^5.1.6",
+    "pg": "^8.16.3"
+  }
+}

@@ -1,0 +1,118 @@
+meta {
+  name: Create Profile
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/creators/profile
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{creatorBearer}}
+}
+
+body:json {
+  {
+    "displayName": "João Silva",
+    "bio": "Criador de conteúdo focado em lifestyle e tecnologia",
+    "birthDate": "1995-03-15",
+    "gender": "male",
+    "city": "São Paulo",
+    "state": "SP"
+  }
+}
+
+tests {
+  test("Status should be 201", function() {
+    expect(res.getStatus()).to.equal(201);
+  });
+  
+  test("Response should have created profile data", function() {
+    const data = res.getBody();
+    expect(data).to.have.property('id');
+    expect(data).to.have.property('userId');
+    expect(data).to.have.property('displayName');
+    expect(data).to.have.property('isVerified');
+    expect(data).to.have.property('isActive');
+    expect(data).to.have.property('createdAt');
+    expect(data).to.have.property('updatedAt');
+  });
+  
+  test("Display name should match request", function() {
+    const data = res.getBody();
+    expect(data.displayName).to.equal('João Creator');
+  });
+  
+  test("Bio should match request", function() {
+    const data = res.getBody();
+    expect(data.bio).to.equal('Criador de conteúdo apaixonado por tecnologia e lifestyle. Ajudo marcas a se conectarem com uma audiência engajada através de reviews autênticos e conteúdo criativo.');
+  });
+  
+  test("Categories should match request", function() {
+    const data = res.getBody();
+    expect(data.categories).to.be.an('array');
+    expect(data.categories).to.include('technology');
+    expect(data.categories).to.include('lifestyle');
+    expect(data.categories).to.include('reviews');
+  });
+  
+  test("Should be active by default", function() {
+    const data = res.getBody();
+    expect(data.isActive).to.equal(true);
+  });
+  
+  test("Should not be verified by default", function() {
+    const data = res.getBody();
+    expect(data.isVerified).to.equal(false);
+  });
+}
+
+docs {
+  Cria um novo perfil para o creator autenticado.
+  
+  Headers necessários:
+  - Authorization: Bearer token do creator
+  
+  Campos obrigatórios:
+  - displayName: Nome de exibição do creator
+  
+  Campos opcionais:
+  - bio: Biografia do creator (máximo 1000 caracteres)
+  - profilePicture: URL da foto de perfil
+  - location: Localização do creator
+  - categories: Array de categorias (chaves válidas)
+  
+  Validações:
+  - displayName: Mínimo 2 caracteres
+  - bio: Máximo 1000 caracteres
+  - profilePicture: URL válida
+  - categories: Devem existir no sistema
+  - Usuário não pode ter perfil duplicado
+  
+  Exemplo de resposta:
+  {
+    "id": "creator-profile-789",
+    "userId": "creator-user-456", 
+    "displayName": "João Creator",
+    "bio": "Criador de conteúdo apaixonado por tecnologia...",
+    "profilePicture": "https://images.unsplash.com/...",
+    "location": "São Paulo, SP",
+    "isVerified": false,
+    "isActive": true,
+    "categories": ["technology", "lifestyle", "reviews"],
+    "createdAt": "2024-01-15T15:30:00Z",
+    "updatedAt": "2024-01-15T15:30:00Z"
+  }
+  
+  Códigos de erro:
+  - 400: Dados inválidos ou categoria inexistente
+  - 401: Token de autenticação inválido
+  - 409: Creator já possui um perfil
+}

@@ -1,0 +1,38 @@
+meta {
+  name: Cancel Accepted Offer
+  type: http
+  seq: 20
+}
+
+post {
+  url: {{baseUrl}}/companies/campaigns/offers/{{offerId}}/cancel
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{companyBearer}}
+}
+
+headers {
+  Content-Type: application/json
+}
+
+docs {
+  Cancela uma oferta previamente aceita e libera o hold do escrow.
+  
+  Path parameters:
+  - offerId: ID da oferta (definido na variável de ambiente)
+  
+  Pré-requisitos:
+  - Oferta deve estar no status "ACCEPTED"
+  - Não pode haver tarefas já aprovadas/pagas
+  
+  Efeitos:
+  - Muda status da oferta para "CANCELLED"
+  - Libera hold do escrow de volta para a campanha
+  - Cancela todas as tarefas pendentes relacionadas
+  - Notifica o creator sobre o cancelamento
+  
+  Importante: Ação irreversível, use com cuidado.
+}

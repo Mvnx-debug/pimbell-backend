@@ -1,0 +1,52 @@
+meta {
+  name: Get Company Campaign Invite by ID
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/companies/campaigns/invites/{{invite_id}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{company_token}}
+}
+
+vars:pre-request {
+  invite_id: f9FhXlVt14YefCuqdfqjo
+}
+
+tests {
+  test("Status should be 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+  
+  test("Response should have invite data", function() {
+    const data = res.getBody();
+    expect(data).to.have.property('id');
+    expect(data).to.have.property('campaignId');
+    expect(data).to.have.property('creatorProfileId');
+    expect(data).to.have.property('status');
+  });
+  
+  test("Response should have campaign data", function() {
+    const data = res.getBody();
+    expect(data).to.have.property('campaignName');
+    expect(data).to.have.property('campaignType');
+    expect(data).to.have.property('campaignStatus');
+  });
+  
+  test("Response should have creator data", function() {
+    const data = res.getBody();
+    expect(data).to.have.property('creatorDisplayName');
+    expect(data).to.have.property('creatorIsVerified');
+  });
+  
+  test("Response should have offers array", function() {
+    const data = res.getBody();
+    expect(data).to.have.property('offers');
+    expect(data.offers).to.be.an('array');
+  });
+}

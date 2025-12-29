@@ -1,0 +1,30 @@
+meta {
+  name: Delete Agenda
+  type: http
+  seq: 5
+}
+
+delete {
+  url: {{baseUrl}}/agenda/{{agendaId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{authToken}}
+}
+
+vars {
+  agendaId: agenda-id-here
+}
+
+tests {
+  test("Status should be 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+  
+  test("Response should confirm deletion", function() {
+    const response = res.getBody();
+    expect(response.success).to.be.true;
+  });
+}

@@ -1,0 +1,42 @@
+meta {
+  name: Company - Create Agenda
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/agenda/company
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{companyAuthToken}}
+}
+
+body:json {
+  {
+    "name": "Reunião de planejamento 21",
+    "type": "meeting",
+    "priority": "low",
+    "date": "2024-02-15T14:30:00.000Z"
+  }
+}
+
+tests {
+  test("Status should be 201", function() {
+    expect(res.getStatus()).to.equal(201);
+  });
+  
+  test("Response should have id", function() {
+    expect(res.getBody().id).to.be.a('string');
+  });
+  
+  test("Response should have correct name", function() {
+    expect(res.getBody().name).to.equal("Reunião de planejamento");
+  });
+  
+  test("Response should have companyUserId", function() {
+    expect(res.getBody().companyUserId).to.be.a('string');
+  });
+}

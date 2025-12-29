@@ -1,0 +1,28 @@
+meta {
+  name: Wallet by owner (campaign/principal)
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/ledger/wallets/by-owner/campaign/{{campaignId}}/principal
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminBearer}}
+}
+
+docs {
+  Busca a carteira principal de uma campanha específica.
+  
+  Este endpoint retorna informações da carteira principal associada
+  a uma campanha, incluindo ID da carteira e dados relacionados.
+  
+  Parâmetros de URL:
+  - campaignId: ID da campanha
+  
+  Retorna:
+  - Dados da carteira principal da campanha
+}

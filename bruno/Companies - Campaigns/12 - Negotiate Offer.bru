@@ -1,0 +1,42 @@
+meta {
+  name: Negotiate Offer
+  type: http
+  seq: 12
+}
+
+post {
+  url: {{baseUrl}}/companies/campaigns/offers/{{offerId}}/negotiate
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{companyBearer}}
+}
+
+body:json {
+  {
+    "message": "Gostamos da sua proposta, mas gostaríamos de fazer algumas alterações nos valores.",
+    "newPriceCents": 60000
+  }
+}
+
+headers {
+  Content-Type: application/json
+}
+
+docs {
+  Negocia uma oferta salvando uma contraproposta.
+  
+  Path parameters:
+  - offerId: ID da oferta (definido na variável de ambiente)
+  
+  Campos opcionais:
+  - message: Mensagem explicando a negociação
+  - newPriceCents: Novo preço proposto em centavos
+  
+  Efeitos:
+  - Salva contraproposta para o creator analisar
+  - Muda status da oferta para "NEGOTIATING"
+  - Notifica o creator sobre a negociação
+}

@@ -1,0 +1,37 @@
+meta {
+  name: List Campaign Tasks
+  type: http
+  seq: 19
+}
+
+get {
+  url: {{baseUrl}}/companies/campaigns/{{campaignId}}/tasks
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{companyBearer}}
+}
+
+headers {
+  Content-Type: application/json
+}
+
+docs {
+  Lista todas as tarefas da campanha.
+  
+  Path parameters:
+  - campaignId: ID da campanha (definido na variável de ambiente)
+  
+  Retorna array de tarefas com:
+  - id: ID da tarefa
+  - creatorId: ID do creator responsável
+  - creatorName: Nome do creator
+  - status: Status da tarefa (PENDING, IN_PROGRESS, SUBMITTED, APPROVED, etc.)
+  - description: Descrição da tarefa
+  - deadline: Data limite
+  - paymentValue: Valor do pagamento
+  - deliveryUrl: URL da entrega (se submetida)
+  - createdAt: Data de criação
+}

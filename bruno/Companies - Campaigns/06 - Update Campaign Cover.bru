@@ -1,0 +1,37 @@
+meta {
+  name: Update Campaign Cover
+  type: http
+  seq: 6
+}
+
+patch {
+  url: {{baseUrl}}/companies/campaigns/{{campaignId}}/cover
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{companyBearer}}
+}
+
+body:json {
+  {
+    "coverImage": "https://example.com/new-cover.jpg"
+  }
+}
+
+headers {
+  Content-Type: application/json
+}
+
+docs {
+  Atualiza a imagem de capa da campanha.
+  
+  Path parameters:
+  - campaignId: ID da campanha (definido na variável de ambiente)
+  
+  Campos atualizáveis:
+  - coverImage: URL da nova imagem de capa
+  
+  Permissão necessária: campaigns.update
+}

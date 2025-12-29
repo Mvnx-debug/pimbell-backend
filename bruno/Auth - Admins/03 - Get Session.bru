@@ -1,0 +1,39 @@
+meta {
+  name: Get Session
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/admin/auth/get-session
+  body: none
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{adminBearer}}
+}
+
+docs {
+  Obtém informações da sessão atual do administrador.
+  
+  Headers necessários:
+  - Authorization: Bearer token ou cookie de sessão
+  
+  Retorna:
+  - Dados do usuário logado
+  - Informações da sessão
+  - Roles e permissões do administrador
+  - Status de verificação
+  
+  Configurações de sessão:
+  - Expira em 7 dias
+  - Cache de cookie por 5 minutos
+  - Atualização automática a cada 24h
+  - Cookie específico: admin-session
+  - Suporte a sistema de roles/permissões
+}

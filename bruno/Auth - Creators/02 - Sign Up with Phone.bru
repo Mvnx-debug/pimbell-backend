@@ -1,0 +1,40 @@
+meta {
+  name: Sign Up with Phone
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/creator/auth/sign-up/phone-number
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "phoneNumber": "+5511999999999",
+    "callbackURL": "{{baseUrl}}/dashboard"
+  }
+}
+
+docs {
+  Registra um novo creator ou inicia login com OTP por SMS.
+  
+  Campos obrigatórios:
+  - phoneNumber: Número de telefone (formato internacional)
+  - callbackURL: URL para redirecionamento após autenticação
+  
+  Retorna:
+  - Envia OTP por SMS
+  - Token temporário para verificação
+  
+  Configurações:
+  - signUpOnVerification: true (cria conta automaticamente)
+  - getTempEmail: gera email temporário baseado no telefone
+  - getTempName: gera nome temporário
+  - requireVerification: false (permite login sem verificação inicial)
+}

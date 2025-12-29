@@ -1,0 +1,19 @@
+meta {
+  name: Update Profile Picture
+  type: http
+  seq: 4
+}
+
+patch {
+  url: {{baseUrl}}/creators/profile/profile-picture
+  body: multipartForm
+  auth: inherit
+}
+
+body:multipart-form {
+  profilePicture: @file(/Users/raulneto/Downloads/x-icon.png)
+}
+
+settings {
+  encodeUrl: true
+}

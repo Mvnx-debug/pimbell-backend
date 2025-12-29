@@ -1,0 +1,95 @@
+meta {
+  name: Get Creator Details
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/admin/creators/{{creatorId}}
+  body: none
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{adminBearer}}
+}
+
+docs {
+  Busca detalhes completos de um creator por ID, incluindo dados agregados.
+
+  Parâmetros de URL:
+  - creatorId: ID do creator profile
+
+  Headers necessários:
+  - Authorization: Bearer token do admin
+
+  Retorna dados completos do creator incluindo:
+  - Informações básicas (perfil, contato, endereço)
+  - Status de verificação e ativo
+  - Categorias
+  - Chave PIX (se cadastrada)
+  - Wallet e saldo
+  - Contas sociais conectadas (Instagram, TikTok, etc.)
+  - Estatísticas de campanhas (total, ativas, completas, ganho total)
+  - Última atividade (sessão)
+
+  Exemplo de resposta:
+  {
+    "id": "creator_123",
+    "userId": "user_456",
+    "displayName": "Maria Silva",
+    "name": "Maria Silva",
+    "email": "maria@example.com",
+    "phoneNumber": "+5511999999999",
+    "emailVerified": true,
+    "phoneNumberVerified": true,
+    "bio": "Influencer de beleza e lifestyle",
+    "profilePicture": "https://...",
+    "birthDate": "1995-05-15",
+    "city": "São Paulo",
+    "state": "SP",
+    "country": "Brasil",
+    "street": "Rua das Flores",
+    "neighborhood": "Jardins",
+    "postalCode": "01234-567",
+    "complement": "Apto 101",
+    "houseNumber": "123",
+    "gender": "female",
+    "isVerified": true,
+    "isActive": true,
+    "categories": ["beauty", "lifestyle"],
+    "pixKey": {
+      "pixKey": "12345678900",
+      "keyType": "CPF"
+    },
+    "wallet": {
+      "walletId": "wallet_789",
+      "availableCents": 50000,
+      "accountingCents": 50000,
+      "currency": "BRL"
+    },
+    "socialAccounts": [
+      {
+        "id": "social_123",
+        "platform": "instagram",
+        "username": "@maria.silva",
+        "displayName": "Maria Silva",
+        "isActive": true
+      }
+    ],
+    "campaignStats": {
+      "total": 10,
+      "active": 2,
+      "completed": 7,
+      "cancelled": 1,
+      "totalEarnedCents": 500000
+    },
+    "lastSessionAt": "2024-01-20T15:30:00Z",
+    "createdAt": "2024-01-15T10:00:00Z",
+    "updatedAt": "2024-01-20T15:30:00Z"
+  }
+}

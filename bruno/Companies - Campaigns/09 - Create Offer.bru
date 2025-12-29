@@ -1,0 +1,59 @@
+meta {
+  name: Create Offer
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{baseUrl}}/companies/campaigns/{{campaignId}}/offers
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{companyBearer}}
+}
+
+body:json {
+  {
+    "creatorId": "{{influencerId}}",
+    "deliverables": [
+      {
+        "type": "post",
+        "platform": "instagram",
+        "notes": "Post no feed do Instagram com o produto em destaque"
+      },
+      {
+        "type": "story",
+        "platform": "instagram", 
+        "notes": "Stories mostrando o produto em uso"
+      }
+    ],
+    "priceCents": 70000,
+    "deadline": "2024-02-15T23:59:59.000Z",
+    "notes": "Gostaria de convidar você para nossa campanha de verão!"
+  }
+}
+
+headers {
+  Content-Type: application/json
+}
+
+docs {
+  Cria uma oferta para um creator específico.
+  
+  Path parameters:
+  - campaignId: ID da campanha (definido na variável de ambiente)
+  
+  Campos obrigatórios:
+  - creatorId: ID do creator que receberá a oferta
+  - priceCents: Preço total em centavos
+  
+  Campos opcionais:
+  - deliverables: Array personalizado de deliverables (usa padrão da campanha se não fornecido)
+    - type: Tipo do deliverable (post, reel, video, story)
+    - platform: Plataforma (instagram, tiktok)
+    - notes: Observações sobre o deliverable
+  - deadline: Prazo para entrega (ISO date)
+  - notes: Observações/mensagem para o creator
+}

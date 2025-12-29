@@ -1,0 +1,46 @@
+meta {
+  name: Creator Reject Invite
+  type: http
+  seq: 1
+}
+
+put {
+  url: {{baseUrl}}/creators/campaigns/invites/ySsfKOWuBW9EFIvQ_kAc_/reject
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{creator_token}}
+}
+
+vars:pre-request {
+  invite_id: yg-HmIyQhxqtZDmMzNVPi
+}
+
+tests {
+  test("Status should be 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+  
+  test("Response should have message", function() {
+    const data = res.getBody();
+    expect(data).to.have.property('message');
+    expect(data.message).to.equal('Invite rejected successfully');
+  });
+  
+  test("Response should have invite data", function() {
+    const data = res.getBody();
+    expect(data).to.have.property('invite');
+    expect(data.invite).to.have.property('id');
+    expect(data.invite).to.have.property('status');
+    expect(data.invite.status).to.equal('rejected');
+    expect(data.invite).to.have.property('respondedAt');
+  });
+  
+  test("Response should have rejectedOffers count", function() {
+    const data = res.getBody();
+    expect(data).to.have.property('rejectedOffers');
+    expect(data.rejectedOffers).to.be.a('number');
+  });
+}

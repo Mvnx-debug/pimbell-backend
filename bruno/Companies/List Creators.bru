@@ -1,0 +1,21 @@
+meta {
+  name: List Creators
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/companies/creator-profiles?page=1&limit=10&search=a
+  body: none
+  auth: inherit
+}
+
+params:query {
+  page: 1
+  limit: 10
+  search: a
+}
+
+settings {
+  encodeUrl: true
+}
