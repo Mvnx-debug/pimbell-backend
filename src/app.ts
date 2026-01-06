@@ -49,7 +49,7 @@ export const app = new Elysia()
               properties: {
                 email: { type: 'string', example: 'usuario@example.com' },
                 password: { type: 'string', example: 'senha123' },
-                name: { type: 'string', example: 'João Silva' },
+                name: { type: 'string', example: 'Marcos Nalin' },
               },
               required: ['email', 'password', 'name'],
             },
